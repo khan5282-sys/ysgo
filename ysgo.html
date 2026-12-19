@@ -33,6 +33,7 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px}
 .syncBadge{font-size:10px;padding:2px 8px;border-radius:10px;background:#e8f5e9;color:#0b9e4f;font-weight:bold;display:inline-block;margin-top:4px}
 .syncBadge.off{background:#ffcdd2;color:#b71c1c}
 .onlineBox{font-size:10.5px;margin-top:4px;background:#ffffff22;padding:2px 8px;border-radius:10px;display:inline-block}
+.lastEditBox{font-size:10px;margin-top:3px;background:#ffffff22;padding:2px 8px;border-radius:10px;display:inline-block}
 .topTools{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;position:relative;z-index:2}
 .topTools button{padding:7px 12px;border:0;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer;color:#fff}
 .langBtn{background:#ff9800}.logoutBtn{background:#607d8b}
@@ -67,6 +68,7 @@ h3.karzSec{color:#ff6a00;border:2px solid #ff6a00;background:#fff3e0}
 h3.greenSec{color:#0b9e4f;border:2px solid #0b9e4f;background:#e8f5e9}
 h3.yearSec{color:#7b1fa2;border:2px solid #7b1fa2;background:#f3e5f5}
 h3.monthSec{color:#0066ff;border:2px solid #0066ff;background:#e3f2fd}
+h3.profitSec{color:#ad1457;border:2px solid #ad1457;background:#fce4ec}
 
 .tableWrap{overflow-x:auto;background:#fff;border-radius:10px;-webkit-overflow-scrolling:touch}
 table{width:100%;background:#fff;border-collapse:collapse;table-layout:fixed}
@@ -76,8 +78,7 @@ td{padding:3px 1px;font-size:11.5px}
 td input{width:100%;border:0;text-align:center;padding:3px 1px;font-size:11.5px;outline:none;background:transparent;line-height:1.1}
 td input.n{font-weight:bold;text-align:center}
 
-/* ✅ رجسٹر 1: رقم والے خانے چوڑے، نام/ترمیم/حذف چھوٹے */
-#register1Table{min-width:560px}
+#register1Table{min-width:580px}
 #register1Table th{background:#0099ff}
 #register1Table th:nth-child(1),#register1Table td:nth-child(1){width:24px}
 #register1Table th:nth-child(2),#register1Table td:nth-child(2){width:68px}
@@ -100,10 +101,11 @@ td input.n{font-weight:bold;text-align:center}
 #memberTable th{background:#0b9e4f}
 #memberTable th:nth-child(1),#memberTable td:nth-child(1){width:24px}
 #memberTable th:nth-child(2),#memberTable td:nth-child(2){width:66px}
-#memberTable th:nth-child(3),#memberTable td:nth-child(3){width:80px}
-#memberTable th:nth-child(4),#memberTable td:nth-child(4){width:70px}
-#memberTable th:nth-child(5),#memberTable td:nth-child(5){width:76px}
-#memberTable th:nth-child(6),#memberTable td:nth-child(6),#memberTable th:nth-child(7),#memberTable td:nth-child(7){width:32px}
+#memberTable th:nth-child(3),#memberTable td:nth-child(3){width:76px}
+#memberTable th:nth-child(4),#memberTable td:nth-child(4){width:68px}
+#memberTable th:nth-child(5),#memberTable td:nth-child(5){width:74px}
+#memberTable th:nth-child(6),#memberTable td:nth-child(6){width:74px}
+#memberTable th:nth-child(7),#memberTable td:nth-child(7),#memberTable th:nth-child(8),#memberTable td:nth-child(8){width:30px}
 
 .nameVal{font-weight:bold;font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0066ff;cursor:pointer}
 .dtVal{font-size:10px;direction:ltr;color:#444}
@@ -140,6 +142,8 @@ td input.n{font-weight:bold;text-align:center}
 
 .cashBox{background:#e0f2f1;border:2px solid #00695c;border-radius:12px;padding:8px;margin:6px 0;font-size:12px;line-height:1.7}
 .cashBox b{color:#00695c}
+.profitBox{background:#fce4ec;border:2px solid #ad1457;border-radius:12px;padding:8px;margin:6px 0;font-size:12px;line-height:1.7}
+.profitBox b{color:#ad1457}
 .totRow{background:#e3f2fd!important;font-weight:bold}
 
 .modalBg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:14px;backdrop-filter:blur(3px)}
@@ -154,8 +158,8 @@ td input.n{font-weight:bold;text-align:center}
 .btnOk{background:#0b9e4f;color:#fff}.btnCancel{background:#e53935;color:#fff}
 .modalBox table{min-width:auto;font-size:12px}
 
-#loader{position:fixed;inset:0;background:#eaf6ff;display:none;align-items:center;justify-content:center;z-index:99998;flex-direction:column;gap:12px}
-#loader.open{display:flex}
+#loader{position:fixed;inset:0;background:#eaf6ff;display:none !important;align-items:center;justify-content:center;z-index:99998;flex-direction:column;gap:12px}
+#loader.open{display:flex !important}
 .spin{width:44px;height:44px;border:5px solid #b3e5fc;border-top-color:#0066ff;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{100%{transform:rotate(360deg)}}
 
@@ -168,7 +172,7 @@ td input.n{font-weight:bold;text-align:center}
 .grid12 b{color:#0066ff}
 
 @media print{
-  .noPrint,.bar,.monthBar,.topTools,.waBar,.btns,button,.alert,.onlineBox{display:none!important}
+  .noPrint,.bar,.monthBar,.topTools,.waBar,.btns,button,.alert,.onlineBox,.lastEditBox{display:none!important}
   body{background:#fff;padding:0}
   .logoBox{background:#fff!important;color:#000!important;border:2px solid #000}
   .ysgo-blue span{color:#000!important;text-shadow:none!important}
@@ -210,6 +214,7 @@ td input.n{font-weight:bold;text-align:center}
       <div class="orgName" id="orgNameTxt">Youth Shahghota Organization</div>
       <div><span class="syncBadge" id="syncBadge">☁️ کلاؤڈ سے جڑ رہا ہے...</span></div>
       <div class="onlineBox" id="onlineBox">🟢 آن لائن: —</div>
+      <div class="lastEditBox" id="lastEditBox">🕒 آخری تبدیلی: —</div>
     </div>
   </div>
   <div class="topTools noPrint">
@@ -224,7 +229,6 @@ td input.n{font-weight:bold;text-align:center}
 
 <div class="bar noPrint">
   <input id="search" placeholder="🔍 نام یا نمبر تلاش کریں..." oninput="render();renderKarz();renderMemberTotal();renderPurana();renderDueList()">
-  <button type="button" onclick="addTodayBatch()" id="todayBtn">📅 آج کا اندراج</button>
   <button type="button" class="bk" onclick="undoLast()" id="undoBtn">↩️ واپس</button>
   <button type="button" class="bk" onclick="exportBackup()" id="bkBtn">💾 بیک اَپ</button>
   <button type="button" class="bk" onclick="document.getElementById('importFile').click()" id="impBtn">📂 بحال کریں</button>
@@ -311,11 +315,15 @@ td input.n{font-weight:bold;text-align:center}
 </div>
 
 <h3 class="karzSec" id="hKarz">🏦 قرض کا حساب</h3>
+<div class="cashBox" id="karzSummaryBox"></div>
 <div id="karzCards"></div>
 <div class="btns noPrint">
   <button type="button" class="addK" onclick="addKarz()" id="btnAddK">+ نیا قرض</button>
   <button type="button" class="saveBtn" id="saveBtn3" onclick="saveAll(this)">⚠️ محفوظ کریں</button>
 </div>
+
+<h3 class="profitSec" id="hProfit">💰 منافع کی تقسیم (ہر ممبر کا حصہ)</h3>
+<div class="profitBox" id="profitBox"></div>
 
 <h3 class="greenSec" id="hMem">👥 ہر ممبر کی کل بچت اور منافع</h3>
 <div class="tableWrap">
@@ -386,7 +394,7 @@ td input.n{font-weight:bold;text-align:center}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-var APP_VERSION='1.1.0';
+var APP_VERSION='1.2.0';
 var firebaseConfig={
   apiKey:"AIzaSyCforfA2TAONk7134zn49IhHA7T4lnkCb4",
   authDomain:"ysgo-20f3d.firebaseapp.com",
@@ -476,16 +484,18 @@ auth.onAuthStateChanged(function(user){
 });
 function startCloud(){
   setSync('☁️ کلاؤڈ سے جڑ رہا ہے...',false);
-  document.getElementById('loader').classList.add('open');
   db.ref('ysgo').on('value',function(snap){
     var d=snap.val();
     if(d){store=d.store||{};karz=d.karz||[];purana=d.purana||[];}else{store={};karz=[];purana=[];}
     normalizeKarz();buildNumbers();cloudReady=true;dirty=false;
-    document.getElementById('loader').classList.remove('open');
     setSync('☁️ کلاؤڈ سے جڑا ہوا (لائیو)',false);
     setSaveButtons(false);
-    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
-  },function(err){cloudReady=false;document.getElementById('loader').classList.remove('open');setSync('⚠️ کلاؤڈ سے نہیں جڑا ('+(err.code||'')+')',true);});
+    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
+    if(d&&d.updatedBy){
+      var t=d.updatedAt?new Date(d.updatedAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}):'';
+      document.getElementById('lastEditBox').innerText='🕒 آخری تبدیلی: '+d.updatedBy.split('@')[0]+' — '+t;
+    }
+  },function(err){cloudReady=false;setSync('⚠️ کلاؤڈ سے نہیں جڑا ('+(err.code||'')+')',true);});
   onlineRef=db.ref('ysgo_online/'+currentUserEmail.replace(/\./g,'_'));
   onlineRef.set({email:currentUserEmail,ts:Date.now()});
   onlineRef.onDisconnect().remove();
@@ -495,7 +505,7 @@ function checkVersion(){
   versionRef=db.ref('ysgo_version');
   versionRef.on('value',function(snap){
     var v=snap.val();
-    if(v && v!==APP_VERSION){showUpdateBanner();db.ref('ysgo_version').set(APP_VERSION);}
+    if(v&&v!==APP_VERSION){showUpdateBanner();db.ref('ysgo_version').set(APP_VERSION);}
     else if(!v){db.ref('ysgo_version').set(APP_VERSION);}
   });
   db.ref('ysgo_online').on('value',function(snap){
@@ -526,7 +536,7 @@ function undoLast(){
   popConfirm('تصدیق','کیا آخری تبدیلی واپس لے لی جائے؟','ہاں، واپس','نہیں').then(function(r){
     if(!r)return;var d=JSON.parse(undoStack.pop());
     store=d.store;karz=d.karz;purana=d.purana;normalizeKarz();buildNumbers();saveAllSilent();
-    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
   });
 }
 function shiftMonth(dir){
@@ -559,7 +569,7 @@ function autoFillNames(){
   store[k]=store[prev].map(function(m){return {name:m.name,jama:'',munafa:'',dt:''};});
   markDirty();
 }
-function changeMonth(){autoFillNames();buildNumbers();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();}
+function changeMonth(){autoFillNames();buildNumbers();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();}
 
 function toggleLang(){
   lang=(lang==='ur')?'en':'ur';
@@ -568,7 +578,6 @@ function toggleLang(){
     langBtn:(lang==='ur')?'English':'اردو',
     btnLogin:(lang==='ur')?'🔓 لاگ اِن کریں':'🔓 Login',
     waBtnTxt:(lang==='ur')?'📢 واٹس ایپ گروپ میسج بھیجیں':'📢 Send WhatsApp Group Message',
-    todayBtn:(lang==='ur')?'📅 آج کا اندراج':'📅 Today Entry',
     undoBtn:(lang==='ur')?'↩️ واپس':'↩️ Undo',
     bkBtn:(lang==='ur')?'💾 بیک اَپ':'💾 Backup',
     impBtn:(lang==='ur')?'📂 بحال کریں':'📂 Restore',
@@ -608,6 +617,7 @@ function toggleLang(){
     btnAddOld:(lang==='ur')?'+ پرانا والا نام':'+ Old Name',
     hKarz:(lang==='ur')?'🏦 قرض کا حساب':'🏦 Loan Account',
     btnAddK:(lang==='ur')?'+ نیا قرض':'+ New Loan',
+    hProfit:(lang==='ur')?'💰 منافع کی تقسیم (ہر ممبر کا حصہ)':'💰 Profit Distribution',
     hMem:(lang==='ur')?'👥 ہر ممبر کی کل بچت اور منافع':'👥 Total Savings & Profit',
     thMName:(lang==='ur')?'نام':'Name',
     thMBachat:(lang==='ur')?'کل بچت':'Savings',
@@ -631,31 +641,33 @@ function toggleLang(){
     var b=document.getElementById(id);
     if(b){b.innerText=dirty?((lang==='ur')?'⚠️ محفوظ کریں':'⚠️ Save'):((lang==='ur')?'✅ محفوظ ہے':'✅ Saved');}
   });
-  render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+  render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
 }
 
-function addTodayBatch(){
-  pushUndo();var arr=cur();
-  if(arr.length===0){popAlert('کوئی ممبر نہیں','پہلے "+ نیا نام" سے ممبر شامل کریں');return;}
-  var ts=nowStamp();arr.forEach(function(m){if(!m.dt)m.dt=ts;});
-  markDirty();render();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
-  popAlert('✅ ہو گیا','آج کی تاریخ ڈال دی گئی!');
+function toTitleCase(s){
+  return (s||'').split(' ').map(function(w){
+    if(!w) return '';
+    return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+  }).join(' ');
 }
-function addMember(){pushUndo();cur().push({name:'',jama:'',munafa:'',dt:''});markDirty();render();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();}
+function addMember(){pushUndo();cur().push({name:'',jama:'',munafa:'',dt:''});markDirty();render();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();}
 function addGlobalMember(){
   popPrompt('نیا ممبر','نئے ممبر کا نام لکھیں:','','پورا نام').then(function(nn){
-    if(!nn)return;nn=nn.trim();if(!nn)return;
+    if(!nn)return;nn=toTitleCase(nn.trim());if(!nn)return;
     pushUndo();cur().push({name:nn,jama:'',munafa:'',dt:''});purana.push({name:nn,jama:'',munafa:'',karz:''});
     buildNumbers();markDirty();saveAllSilent();
-    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
     popAlert('✅ شامل ہو گیا','ممبر شامل ہو گیا: '+nn);
   });
 }
-function addKarz(){pushUndo();karz.push({date:key(),name:'',karz:'',percent:'',monthly:'',wapis:'',months:{},dueDate:'',dueMonths:'12',emiMode:'normal',type:'member',givenDate:todayDate()});markDirty();renderKarz();renderDueList();updateMonthCash();}
+function addKarz(){pushUndo();karz.push({date:key(),name:'',karz:'',percent:'',monthly:'',wapis:'',months:{},dueDate:'',dueMonths:'12',emiMode:'normal',type:'member',givenDate:todayDate()});markDirty();renderKarz();renderDueList();updateMonthCash();updateProfitBox();}
 function addPurana(){pushUndo();purana.push({name:'',jama:'',munafa:'',karz:''});markDirty();renderPurana();}
 
-function upd(i,field,el){cur()[i][field]=el.value;markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();}
-function updK(i,field,el){karz[i][field]=el.value;markDirty();updateSummary();renderMemberTotal();renderDueList();updateMonthCash();if(field==='karz'||field==='percent'){updateKarzTotals(i);}}
+function upd(i,field,el){
+  if(field==='name'){ el.value=toTitleCase(el.value); }
+  cur()[i][field]=el.value;markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
+}
+function updK(i,field,el){karz[i][field]=el.value;markDirty();updateSummary();renderMemberTotal();renderDueList();updateMonthCash();updateProfitBox();if(field==='karz'||field==='percent'){updateKarzTotals(i);}}
 function updateKarzTotals(i){
   var m=karz[i];var k=+m.karz||0;var per=getPer(m);var tot=0;
   if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
@@ -667,7 +679,7 @@ function updateKarzTotals(i){
   var doneBox=card.querySelector('.doneBox');if(doneBox){doneBox.innerHTML=(baqi<=0&&k>0)?'<span class="doneBadge">✅ مکمل — قرض ادا ہو گیا</span>':'';if(baqi<=0&&k>0){card.classList.add('done');}else{card.classList.remove('done');}}
 }
 function updP(i,field,el){purana[i][field]=el.value;markDirty();updateSummary();renderMemberTotal();}
-function updMonth(i,month,el){if(!karz[i].months){karz[i].months={};}karz[i].months[month]=el.value;markDirty();updateSummary();renderMemberTotal();updateKarzTotals(i);renderDueList();updateMonthCash();}
+function updMonth(i,month,el){if(!karz[i].months){karz[i].months={};}karz[i].months[month]=el.value;markDirty();updateSummary();renderMemberTotal();updateKarzTotals(i);renderDueList();updateMonthCash();updateProfitBox();}
 
 function normalizeKarz(){karz.forEach(function(m){if(!m.months){m.months={};}if(m.percent===undefined){m.percent='';}if(m.dueDate===undefined){m.dueDate='';}if(m.dueMonths===undefined){m.dueMonths='12';}if(m.emiMode===undefined){m.emiMode='normal';}if(m.type===undefined){m.type='member';}if(m.givenDate===undefined){m.givenDate='';}});}
 function getPer(m){var p=+m.percent||0;var k=+m.karz||0;return Math.round(k*p/100);}
@@ -685,7 +697,7 @@ function confirmBigAmount(val){var n=+val||0;if(n>=100000){return confirm('بہ�
 
 function editMember(oldName){
   popPrompt('ترمیم','درست نیا نام لکھیں:',oldName,'نام').then(function(nn){
-    if(!nn)return;nn=nn.trim();if(!nn)return;pushUndo();
+    if(!nn)return;nn=toTitleCase(nn.trim());if(!nn)return;pushUndo();
     purana.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});
     Object.values(store).forEach(function(arr){arr.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});});
     karz.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});
@@ -698,22 +710,22 @@ function deleteMember(oldName){
     purana=purana.filter(function(m){return norm(m.name)!==norm(oldName);});
     Object.values(store).forEach(function(arr){for(var i=arr.length-1;i>=0;i--){if(norm(arr[i].name)===norm(oldName))arr.splice(i,1);}});
     karz=karz.filter(function(m){return norm(m.name)!==norm(oldName);});
-    buildNumbers();markDirty();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();
+    buildNumbers();markDirty();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateProfitBox();
   });
 }
-function editRegister1(i){popPrompt('ترمیم','درست نیا نام لکھیں:',cur()[i].name||'','نام').then(function(nn){if(!nn)return;pushUndo();cur()[i].name=nn.trim();buildNumbers();markDirty();saveAllSilent();render();renderMemberTotal();renderMonthSummary();renderDueList();});}
-function deleteRegister1(i){popConfirm('حذف کی تصدیق','کیا یہ نام حذف کر دیا جائے؟<br><b>'+esc(cur()[i].name||'')+'</b>','ہاں، حذف کرو','نہیں').then(function(r){if(!r)return;pushUndo();cur().splice(i,1);markDirty();saveAllSilent();render();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();});}
-function editPurana(i){popPrompt('ترمیم','درست نیا نام لکھیں:',purana[i].name||'','نام').then(function(nn){if(!nn)return;pushUndo();purana[i].name=nn.trim();buildNumbers();markDirty();saveAllSilent();renderPurana();renderMemberTotal();});}
+function editRegister1(i){popPrompt('ترمیم','درست نیا نام لکھیں:',cur()[i].name||'','نام').then(function(nn){if(!nn)return;nn=toTitleCase(nn.trim());pushUndo();cur()[i].name=nn;buildNumbers();markDirty();saveAllSilent();render();renderMemberTotal();renderMonthSummary();renderDueList();});}
+function deleteRegister1(i){popConfirm('حذف کی تصدیق','کیا یہ نام حذف کر دیا جائے؟<br><b>'+esc(cur()[i].name||'')+'</b>','ہاں، حذف کرو','نہیں').then(function(r){if(!r)return;pushUndo();cur().splice(i,1);markDirty();saveAllSilent();render();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();});}
+function editPurana(i){popPrompt('ترمیم','درست نیا نام لکھیں:',purana[i].name||'','نام').then(function(nn){if(!nn)return;pushUndo();purana[i].name=toTitleCase(nn.trim());buildNumbers();markDirty();saveAllSilent();renderPurana();renderMemberTotal();});}
 function deletePurana(i){popConfirm('حذف کی تصدیق','کیا یہ پرانا نام حذف کر دیا جائے؟<br><b>'+esc(purana[i].name||'')+'</b>','ہاں، حذف کرو','نہیں').then(function(r){if(!r)return;pushUndo();purana.splice(i,1);markDirty();saveAllSilent();renderPurana();updateSummary();renderMemberTotal();});}
-function editKarz(i){popPrompt('ترمیم','درست نیا نام لکھیں:',karz[i].name||'','نام').then(function(nn){if(!nn)return;pushUndo();karz[i].name=nn.trim();buildNumbers();markDirty();saveAllSilent();renderKarz();renderMemberTotal();renderDueList();});}
-function deleteKarz(i){popConfirm('حذف کی تصدیق','کیا یہ قرض کا ریکارڈ حذف کر دیا جائے؟<br><b>'+esc(karz[i].name||'')+'</b>','ہاں، حذف کرو','نہیں').then(function(r){if(!r)return;pushUndo();karz.splice(i,1);markDirty();saveAllSilent();renderKarz();updateSummary();renderMemberTotal();renderDueList();updateMonthCash();});}
+function editKarz(i){popPrompt('ترمیم','درست نیا نام لکھیں:',karz[i].name||'','نام').then(function(nn){if(!nn)return;pushUndo();karz[i].name=toTitleCase(nn.trim());buildNumbers();markDirty();saveAllSilent();renderKarz();renderMemberTotal();renderDueList();});}
+function deleteKarz(i){popConfirm('حذف کی تصدیق','کیا یہ قرض کا ریکارڈ حذف کر دیا جائے؟<br><b>'+esc(karz[i].name||'')+'</b>','ہاں، حذف کرو','نہیں').then(function(r){if(!r)return;pushUndo();karz.splice(i,1);markDirty();saveAllSilent();renderKarz();updateSummary();renderMemberTotal();renderDueList();updateMonthCash();updateProfitBox();});}
 function cleanEmpty(){
   popConfirm('خالی ریکارڈ','خالی ریکارڈ (بغیر نام/رقم والے) صاف کر دیے جائیں؟','ہاں، صاف کرو','نہیں').then(function(r){
     if(!r)return;pushUndo();
     Object.keys(store).forEach(function(k){store[k]=store[k].filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!=='';});});
     karz=karz.filter(function(m){return (m.name||'').trim()!==''||(m.karz||'')!=='';});
     purana=purana.filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!==''||(m.karz||'')!=='';});
-    markDirty();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+    markDirty();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
     popAlert('✅ صاف ہو گیا','خالی ریکارڈ صاف ہو گئے!');
   });
 }
@@ -722,14 +734,14 @@ function saveAll(btn){
     store[key()]=cur().filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!=='';});
     karz=karz.filter(function(m){return (m.name||'').trim()!==''||(m.karz||'')!=='';});
     purana=purana.filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!==''||(m.karz||'')!=='';});
-    buildNumbers();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+    buildNumbers();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
     popAlert('✅ محفوظ ہو گیا','کلاؤڈ اور فون میں محفوظ ہو گیا!');
   }catch(e){popAlert('مسئلہ','محفوظ کرنے میں مسئلہ پیش آیا');}
 }
 function exportBackup(){var data={store:store,karz:karz,purana:purana};var blob=new Blob([JSON.stringify(data)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);var d=new Date();a.download='YSGO-Backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';a.click();popAlert('✅ بیک اَپ','بیک اَپ تیار ہو گیا!');}
 function importBackup(e){
   var f=e.target.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var d=JSON.parse(r.result);if(d.store)store=d.store;if(d.karz)karz=d.karz;if(d.purana)purana=d.purana;normalizeKarz();buildNumbers();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();popAlert('✅ بحال ہو گیا','بیک اَپ بحال ہو گیا!');}catch(err){popAlert('فائل درست نہیں','بیک اَپ فائل درست نہیں ہے');}};
+  r.onload=function(){try{var d=JSON.parse(r.result);if(d.store)store=d.store;if(d.karz)karz=d.karz;if(d.purana)purana=d.purana;normalizeKarz();buildNumbers();saveAllSilent();render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();popAlert('✅ بحال ہو گیا','بیک اَپ بحال ہو گیا!');}catch(err){popAlert('فائل درست نہیں','بیک اَپ فائل درست نہیں ہے');}};
   r.readAsText(f);
 }
 
@@ -762,12 +774,12 @@ function render(){
 }
 function handleMoneyInput(el,i,field){
   var raw=el.value.replace(/[^0-9]/g,'');
-  if(raw===''){cur()[i][field]='';markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();return;}
+  if(raw===''){cur()[i][field]='';markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();return;}
   var n=+raw;if(!confirmBigAmount(n)){el.value='';cur()[i][field]='';return;}
   cur()[i][field]=raw;
   if(!cur()[i].dt)cur()[i].dt=todayDate();
   el.value=n.toLocaleString('en-US');
-  markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();
+  markDirty();updateSummary();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
 }
 function formatField(el,i,field){var raw=el.value.replace(/[^0-9]/g,'');if(raw===''){cur()[i][field]='';el.value='';return;}el.value=(+raw).toLocaleString('en-US');}
 
@@ -846,7 +858,7 @@ function renderKarz(){
   var h=active||'<div style="text-align:center;padding:12px;background:#fff;border-radius:12px">ابھی کوئی چالو قرض نہیں</div>';
   if(completed){h+='<div style="text-align:center;font-weight:bold;color:#0b9e4f;margin:10px 0 4px">✅ مکمل شدہ قرضے</div>'+completed;}
   document.getElementById('karzCards').innerHTML=h;
-  updateSummary();renderDueList();updateMonthCash();
+  updateSummary();renderDueList();updateMonthCash();updateProfitBox();
 }
 
 function renderDueList(){
@@ -871,6 +883,23 @@ function updateMonthCash(){
   var oldJ=0;purana.forEach(function(m){oldJ+=+m.jama||0;});
   var cash=(allJ+oldJ)-karzGiven+karzReturned;if(cash<0)cash=0;
   document.getElementById('monthCashBox').innerHTML='<b>اس مہینے کل جمع: </b>'+fmtNum(tj)+' | <b>منافع: </b>'+fmtNum(tm)+'<br><b>کل دیا گیا قرض: </b>'+fmtNum(karzGiven)+' | <b>کل واپسی: </b>'+fmtNum(karzReturned)+'<br><b>باقی قرض: </b>'+fmtNum(karzPending+oldK)+' | <b>کمیٹی کے پاس نقد: </b>'+fmtNum(cash);
+  var activeKarz=0,activeProfit=0;
+  karz.forEach(function(m){
+    var k=+m.karz||0;var per=getPer(m);var tot=0;if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+    if((k+per-tot)>0){activeKarz+=k;activeProfit+=per;}
+  });
+  document.getElementById('karzSummaryBox').innerHTML='<b>کل چالو قرض: </b>'+fmtNum(activeKarz)+' | <b>چالو قرضوں کا منافع: </b>'+fmtNum(activeProfit)+' | <b>باقی قرض: </b>'+fmtNum(karzPending+oldK);
+}
+
+function updateProfitBox(){
+  var activeProfit=0;
+  karz.forEach(function(m){
+    var k=+m.karz||0;var per=getPer(m);var tot=0;if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+    if((k+per-tot)>0){activeProfit+=per;}
+  });
+  var totalMembers = Object.keys(memberNumbers).length || 36;
+  var perMember = totalMembers>0 ? Math.round(activeProfit/totalMembers) : 0;
+  document.getElementById('profitBox').innerHTML='<b>کل چالو قرضوں کا منافع: </b>'+fmtNum(activeProfit)+'<br><b>ممبروں کی تعداد: </b>'+totalMembers+'<br><b>ہر ممبر کا منافع کا حصہ: </b>'+fmtNum(perMember)+'<br><span style="font-size:11px;color:#666">(کل منافع ÷ '+totalMembers+' ممبران — سب میں برابر)</span>';
 }
 
 function renderMemberTotal(){
