@@ -430,6 +430,38 @@ try{store=JSON.parse(localStorage.getItem('YSGO_FINAL_BIG')||'{}');}catch(e){sto
 try{karz=JSON.parse(localStorage.getItem('YSGO_FINAL_BIG_KARZ')||'[]');}catch(e){karz=[];}
 try{purana=JSON.parse(localStorage.getItem('YSGO_PURANA')||'[]');}catch(e){purana=[];}
 
+var memberNumbers={};
+function buildNumbers(){
+  memberNumbers={};
+  var allNames=[];
+  function addName(name){
+    if(!name)return;
+    var normalized=norm(name);
+    if(!memberNumbers[normalized]){
+      memberNumbers[normalized]=allNames.length+1;
+      allNames.push(normalized);
+    }
+  }
+  purana.forEach(function(m){addName(m.name);});
+  Object.values(store).forEach(function(arr){arr.forEach(function(m){addName(m.name);});});
+  karz.forEach(function(m){if((m.type||'member')==='member')addName(m.name);});
+}
+function numOf(name){return memberNumbers[norm(name)]||'';}
+function hasLocalData(){
+  return Object.keys(store).some(function(k){return Array.isArray(store[k])&&store[k].length>0;})||karz.length>0||purana.length>0;
+}
+function saveLocalData(){
+  try{
+    localStorage.setItem('YSGO_FINAL_BIG',JSON.stringify(store));
+    localStorage.setItem('YSGO_FINAL_BIG_KARZ',JSON.stringify(karz));
+    localStorage.setItem('YSGO_PURANA',JSON.stringify(purana));
+    return true;
+  }catch(e){
+    setSync('⚠️ فون پر محفوظ نہیں ہوا ('+(e.name||'')+')',true);
+    return false;
+  }
+}
+
 function showModal(opt){
   return new Promise(function(resolve){
     var bg=document.getElementById('popupModal');
@@ -486,16 +518,24 @@ function startCloud(){
   setSync('☁️ کلاؤڈ سے جڑ رہا ہے...',false);
   db.ref('ysgo').on('value',function(snap){
     var d=snap.val();
-    if(d){store=d.store||{};karz=d.karz||[];purana=d.purana||[];}else{store={};karz=[];purana=[];}
+    if(d){store=d.store||{};karz=d.karz||[];purana=d.purana||[];}
+    else if(!hasLocalData()){store={};karz=[];purana=[];}
     normalizeKarz();buildNumbers();cloudReady=true;dirty=false;
     setSync('☁️ کلاؤڈ سے جڑا ہوا (لائیو)',false);
+    saveLocalData();
     setSaveButtons(false);
     render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
+    if(!d&&hasLocalData())saveAllSilent();
     if(d&&d.updatedBy){
       var t=d.updatedAt?new Date(d.updatedAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}):'';
       document.getElementById('lastEditBox').innerText='🕒 آخری تبدیلی: '+d.updatedBy.split('@')[0]+' — '+t;
     }
-  },function(err){cloudReady=false;setSync('⚠️ کلاؤڈ سے نہیں جڑا ('+(err.code||'')+')',true);});
+  },function(err){
+    cloudReady=false;
+    setSync('⚠️ کلاؤڈ سے نہیں جڑا ('+(err.code||'')+') — فون کا محفوظ ڈیٹا دکھایا جا رہا ہے',true);
+    buildNumbers();
+    render();renderKarz();renderPurana();renderMemberTotal();renderMonthSummary();renderDueList();updateMonthCash();updateProfitBox();
+  });
   onlineRef=db.ref('ysgo_online/'+currentUserEmail.replace(/\./g,'_'));
   onlineRef.set({email:currentUserEmail,ts:Date.now()});
   onlineRef.onDisconnect().remove();
@@ -528,7 +568,7 @@ function setSaveButtons(saved){
   });
 }
 function markDirty(){dirty=true;setSaveButtons(false);}
-function saveAllSilent(){dirty=false;var ts=nowStamp();try{localStorage.setItem('YSGO_LASTSAVE',ts);}catch(e){}setSaveButtons(true);pushCloud();}
+function saveAllSilent(){dirty=false;var ts=nowStamp();saveLocalData();try{localStorage.setItem('YSGO_LASTSAVE',ts);}catch(e){setSync('⚠️ آخری محفوظ وقت درج نہیں ہوا ('+(e.name||'')+')',true);}setSaveButtons(true);pushCloud();}
 
 function pushUndo(){try{undoStack.push(JSON.stringify({store:store,karz:karz,purana:purana}));if(undoStack.length>10)undoStack.shift();}catch(e){}}
 function undoLast(){
