@@ -18,7 +18,7 @@ body[data-theme="darkblue"]{background:#e3f2fd}
 .loginBox p{margin:0 0 14px;font-size:12px;color:#666}
 .loginBox input{width:100%;padding:12px;margin:6px 0;border:2px solid #0099ff;border-radius:10px;font-size:15px;text-align:left;direction:ltr}
 .passWrap{position:relative;width:100%}
-.passWrap button{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;font-size:18px;cursor:pointer;padding:4px;width:auto;color:#666}
+.passWrap input{padding-right:42px;padding-left:12px}.passWrap button{position:absolute;right:8px;left:auto;top:50%;transform:translateY(-50%);background:transparent;border:0;font-size:18px;cursor:pointer;padding:4px;width:auto;color:#666;z-index:2}
 .loginBox .loginBtn{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#0b9e4f;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
 .loginBox .err{color:#e53935;font-size:12.5px;font-weight:bold;margin-top:8px;min-height:16px}
 #appBody{display:none}
@@ -1141,7 +1141,7 @@ function renderKarz(){
        '<div class="doneBox" style="text-align:center;margin:5px 0">'+(done?'<span class="doneBadge">✅ مکمل — قرض ادا ہو گیا</span>':'')+'</div>'+
        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0">'+
          '<div><small>لیا گیا قرض</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" value="'+(m.karz||'')+'" placeholder="—" oninput="updK('+i+',\'karz\',this)"></div>'+
-         '<div><small>شرحِ منافع فیصد</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" value="'+(m.percent||'')+'" placeholder="8 یا 12" oninput="updK('+i+',\'percent\',this)"></div>'+
+         '<div><small>شرحِ منافع فیصد (اپنی مرضی سے)</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" min="0" step="0.01" value="'+(m.percent||'')+'" placeholder="فیصد خود لکھیں" oninput="updK('+i+',\'percent\',this)"><small style="display:block;color:#8a4b00;font-size:10px">کوئی فکس شرح نہیں؛ ہر قرض پر خود فیصد درج کریں۔</small></div>'+
          '<div><small>نام</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" value="'+esc(nm)+'" placeholder="پورا نام" oninput="updK('+i+',\'name\',this)"></div>'+
        '</div>'+
        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0">'+
