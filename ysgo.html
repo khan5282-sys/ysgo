@@ -8,6 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition:background .3s}
 
+/* ===== لاگ اِن ===== */
 #loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#8b0000,#c62828,#ff6f00);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px}
 .loginBox{background:#fff;border-radius:18px;padding:22px;max-width:360px;width:100%;box-shadow:0 10px 40px #0006;text-align:center}
 .loginBox h2{margin:0 0 6px;color:#8b0000;font-size:22px}
@@ -20,6 +21,7 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition
 .loginBox .err{color:#e53935;font-size:12.5px;font-weight:bold;margin-top:8px;min-height:16px}
 #appBody{display:none}
 
+/* ===== ہیڈر ===== */
 .logoBox{position:relative;overflow:hidden;border-radius:16px;padding:14px 8px;text-align:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);background:radial-gradient(circle at 50% 40%,#1e88e5 0%,#0d47a1 40%,#001a4d 80%,#000 100%);perspective:800px}
 .logoBox::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(0,229,255,.2),transparent 60%);animation:pulseBg 4s ease-in-out infinite alternate;z-index:0}
 @keyframes pulseBg{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.2);opacity:1}}
@@ -39,8 +41,12 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition
 .topTools button{padding:7px 12px;border:0;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer;color:#fff}
 .langBtn{background:#ff9800}.logoutBtn{background:#607d8b}
 
-.waBar{background:#fff;padding:8px;border-radius:12px;margin:8px 0;box-shadow:0 2px 8px #cde;display:flex}
-.waBar button{flex:1;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;font-size:13.5px;cursor:pointer}
+/* ===== اوپر والا حصہ: واٹس ایپ + قرض بٹن ===== */
+.quickBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.quickBar button{flex:1;min-width:120px;padding:12px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px #cde}
+.waBtn{background:#25D366}
+.karzTopBtn{background:#ff6a00}
+
 .bar{background:#fff;padding:6px;border-radius:12px;display:flex;gap:6px;margin:8px 0;box-shadow:0 2px 8px #cde;flex-wrap:wrap}
 .bar input{flex:1;min-width:110px;padding:9px;border:1px solid #bcd;border-radius:9px;font-size:14px}
 .bar button{padding:9px;border:0;border-radius:9px;background:#0099ff;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
@@ -172,7 +178,7 @@ td{padding:3px 1px;font-size:11.5px}
 .grid12 b{color:#0066ff}
 
 @media print{
-  .noPrint,.bar,.monthBar,.topTools,.waBar,.btns,button,.alert,.onlineBox{display:none!important}
+  .noPrint,.bar,.monthBar,.topTools,.quickBar,.btns,button,.alert,.onlineBox{display:none!important}
   body{background:#fff;padding:0}
   .logoBox{background:#fff!important;color:#000!important;border:2px solid #000}
   .ysgo-blue span{color:#000!important;text-shadow:none!important}
@@ -221,8 +227,10 @@ td{padding:3px 1px;font-size:11.5px}
   </div>
 </div>
 
-<div class="waBar noPrint">
-  <button type="button" onclick="sendGroupReminder()" id="waBtnTxt">📢 واٹس ایپ گروپ میسج بھیجیں</button>
+<!-- ✅ سب سے اوپر: واٹس ایپ + قرض کھولیں -->
+<div class="quickBar noPrint">
+  <button type="button" class="waBtn" onclick="sendGroupReminder()" id="waBtnTxt">📢 واٹس ایپ میسج</button>
+  <button type="button" class="karzTopBtn" onclick="openKarzModal()" id="btnOpenKarz">🏦 قرض کھولیں</button>
 </div>
 
 <div class="bar noPrint">
@@ -315,12 +323,6 @@ td{padding:3px 1px;font-size:11.5px}
   <button type="button" class="saveBtn" id="saveBtn2" onclick="saveAll(this)">⚠️ محفوظ کریں</button>
 </div>
 
-<h3 class="karzSec" id="hKarz">🏦 قرض کا حساب</h3>
-<div class="btns noPrint" style="margin-bottom:8px">
-  <button type="button" class="addK" onclick="openKarzModal()" id="btnOpenKarz">🏦 قرض کھولیں</button>
-  <button type="button" class="saveBtn" id="saveBtn3" onclick="saveAll(this)">⚠️ محفوظ کریں</button>
-</div>
-
 <h3 class="greenSec" id="hMem">👥 ہر ممبر کی کل بچت اور منافع</h3>
 <div class="tableWrap">
   <table id="memberTable">
@@ -403,7 +405,7 @@ td{padding:3px 1px;font-size:11.5px}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-var APP_VERSION = '1.4.0';
+var APP_VERSION = '1.5.0';
 var firebaseConfig = {
   apiKey: "AIzaSyCforfA2TAONk7134zn49IhHA7T4lnkCb4",
   authDomain: "ysgo-20f3d.firebaseapp.com",
@@ -626,7 +628,7 @@ function undoLast(){
     var d=JSON.parse(undoStack.pop());
     store=d.store; karz=d.karz; purana=d.purana;
     normalizeKarz(); buildNumbers(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
+    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
   });
 }
 function shiftMonth(dir){
@@ -669,7 +671,8 @@ function toggleLang(){
   var map = {
     langBtn:(lang==='ur')?'English':'اردو',
     btnLogin:(lang==='ur')?'🔓 لاگ اِن کریں':'🔓 Login',
-    waBtnTxt:(lang==='ur')?'📢 واٹس ایپ گروپ میسج بھیجیں':'📢 Send WhatsApp Group Message',
+    waBtnTxt:(lang==='ur')?'📢 واٹس ایپ میسج':'📢 WhatsApp Msg',
+    btnOpenKarz:(lang==='ur')?'🏦 قرض کھولیں':'🏦 Open Loans',
     todayBtn:(lang==='ur')?'📅 آج کا اندراج':'📅 Today Entry',
     undoBtn:(lang==='ur')?'↩️ واپس':'↩️ Undo',
     bkBtn:(lang==='ur')?'💾 بیک اَپ':'💾 Backup',
@@ -709,8 +712,6 @@ function toggleLang(){
     thOldB:(lang==='ur')?'پرانا بچت':'Old Savings',
     thOldK:(lang==='ur')?'پرانا قرض':'Old Loan',
     btnAddOld:(lang==='ur')?'+ پرانا والا نام':'+ Old Name',
-    hKarz:(lang==='ur')?'🏦 قرض کا حساب':'🏦 Loan Account',
-    btnAddK:(lang==='ur')?'🏦 قرض کھولیں':'🏦 Open Loans',
     hMem:(lang==='ur')?'👥 ہر ممبر کی کل بچت اور منافع':'👥 Total Savings & Profit',
     thMName:(lang==='ur')?'نام':'Name',
     thMBachat:(lang==='ur')?'کل بچت':'Savings',
@@ -858,7 +859,6 @@ function remainingMonths(m){
   return rem<0?0:rem;
 }
 
-/* قرض کا کل منافع تناسب سے */
 function getKarzProfit(m){
   var k=+m.karz||0; var per=getPer(m); var tot=0;
   if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
@@ -867,30 +867,6 @@ function getKarzProfit(m){
   if(tot <= 0) return 0;
   if(tot >= totalDue) return per;
   return Math.round((tot / totalDue) * per);
-}
-function getKarzProfitForMonth(m, monthKeyStr){
-  var k=+m.karz||0; var per=getPer(m);
-  if(k<=0 || per<=0) return 0;
-  var totalDue = k + per;
-  var mn = monthKeyStr.split(' ')[0];
-  var paid = +((m.months||{})[mn])||0;
-  if(paid<=0) return 0;
-  return Math.round((paid / totalDue) * per);
-}
-function memberKarzProfitForMonth(name, monthKeyStr){
-  var n = norm(name); if(!n) return 0;
-  var mn = monthKeyStr.split(' ')[0];
-  var total = 0;
-  karz.forEach(function(m){
-    if(norm(m.name)!==n) return;
-    var k=+m.karz||0; var per=getPer(m);
-    if(k<=0 || per<=0) return;
-    var paid = +((m.months||{})[mn])||0;
-    if(paid<=0) return;
-    var totalDue = k + per;
-    total += Math.round((paid/totalDue)*per);
-  });
-  return total;
 }
 
 function editMember(oldName){
@@ -1010,12 +986,19 @@ function render(){
   var h=''; var arr=cur();
   var tj=0,tm=0,tkp=0;
   var mk = key();
+  var totalKarzProfit = 0;
+  karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
+  var oldProfitAll = 0;
+  purana.forEach(function(m){ oldProfitAll += +m.munafa||0; });
+  var allSharedProfit = totalKarzProfit + oldProfitAll;
+  var memberCount = countMembers();
+  var perMemberShare = memberCount>0 ? Math.round(allSharedProfit / memberCount) : 0;
+
   arr.forEach(function(m,i){
     var nm=(m.name||''); var no=numOf(nm);
     if(q && !nm.toLowerCase().includes(q) && String(no)!==q) return;
     var j=+m.jama||0, mf=+m.munafa||0;
-    var kp=0;
-    if(nm.trim()!==''){ kp = memberKarzProfitForMonth(nm, mk); }
+    var kp = (nm.trim()!=='') ? perMemberShare : 0;
     tj+=j; tm+=mf; tkp+=kp;
     var statusHtml = '';
     if(nm.trim()!==''){
@@ -1040,6 +1023,15 @@ function render(){
   document.getElementById('list').innerHTML=h;
   updateSummary();
 }
+
+function countMembers(){
+  var seen={}; var c=0;
+  Object.values(store).forEach(function(arr){arr.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; c++;} });});
+  purana.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; c++;} });
+  karz.forEach(function(m){ if((m.type||'member')==='member' && m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; c++;} });
+  return c;
+}
+
 function handleMoneyInput(el,i,field){
   var raw=el.value.replace(/[^0-9]/g,'');
   if(raw===''){ cur()[i][field]=''; markDirty(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); return; }
@@ -1076,7 +1068,6 @@ function renderPurana(){
   updateSummary();
 }
 
-/* ===== قرض ماڈل ===== */
 function openKarzModal(){
   document.getElementById('karzModal').classList.add('open');
   renderKarz();
@@ -1130,7 +1121,7 @@ function renderKarz(){
          '<div><small>نام</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" value="'+esc(nm)+'" placeholder="پورا نام" oninput="updK('+i+',\'name\',this)"></div>'+
        '</div>'+
        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0">'+
-         '<div><small>قسم</small><select style="width:100%;padding:6px;border:1px solid #ffcc80;border-radius:8px" onchange="karz['+i+'].type=this.value;markDirty();buildNumbers();renderKarz();renderMemberTotal();renderDueList()">'+
+         '<div><small>قسم</small><select style="width:100%;padding:6px;border:1px solid #ffcc80;border-radius:8px" onchange="karz['+i+'].type=this.value;markDirty();buildNumbers();renderKarz();renderMemberTotal();renderDueList();updateSummary()">'+
            '<option value="member"'+(type==='member'?' selected':'')+'>ممبر</option>'+
            '<option value="external"'+(type==='external'?' selected':'')+'>باہر کا</option>'+
          '</select></div>'+
@@ -1235,8 +1226,10 @@ function renderMemberTotal(){
 
   var totalKarzProfit = 0;
   karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
+  var oldProfitAll = 0;
+  purana.forEach(function(m){ oldProfitAll += +m.munafa||0; });
   var memberCount = order.length || 1;
-  var perMemberProfit = Math.round(totalKarzProfit / memberCount);
+  var perMemberProfit = Math.round((totalKarzProfit + oldProfitAll) / memberCount);
 
   var h=''; var listData=[]; var totalMunafaAll=0;
   order.sort(function(a,b){ return (memberNumbers[a]||999)-(memberNumbers[b]||999); });
@@ -1244,7 +1237,7 @@ function renderMemberTotal(){
     var v=map[k]; var no=memberNumbers[k]||'';
     if(q && !v.display.toLowerCase().includes(q) && String(no)!==q) return;
     var bachat=v.old+v.neu;
-    var munafa=v.oldM+v.newM+perMemberProfit;
+    var munafa=v.newM+perMemberProfit;
     var baqi=v.ko+v.kn;
     totalMunafaAll+=munafa;
     listData.push({name:v.display, bachat:bachat});
@@ -1261,7 +1254,7 @@ function renderMemberTotal(){
   document.getElementById('memberTotal').innerHTML=h;
   renderGraph(listData);
   var pmEl = document.getElementById('cardPerMember');
-  if(pmEl) pmEl.innerText = (totalKarzProfit>0 ? fmtNum(perMemberProfit) : '0');
+  if(pmEl) pmEl.innerText = ((totalKarzProfit+oldProfitAll)>0 ? fmtNum(perMemberProfit) : '0');
 }
 
 function renderGraph(listData){
@@ -1343,10 +1336,7 @@ function updateSummary(){
   var totalBaqi=oldK+tb;
   var cash=totalBachat-totalBaqi; if(cash<0)cash=0;
 
-  var memberCount = 0;
-  var seen = {};
-  Object.values(store).forEach(function(arr){arr.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; memberCount++;} });});
-  purana.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; memberCount++;} });
+  var memberCount = countMembers();
   var perMemberProfit = memberCount>0 ? Math.round(karzProfit / memberCount) : 0;
 
   document.getElementById('cardBachat').innerText = (tj+tm) ? fmtNum(tj+tm) : '0';
@@ -1389,11 +1379,10 @@ function openProfile(name){
   var allBachat=totalOld+totalNew, allMunafa=totalOldM+totalNewM;
 
   var totalKarzProfit=0; karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
-  var memberCount=0; var seen={};
-  Object.values(store).forEach(function(arr){arr.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; memberCount++;} });});
-  purana.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; memberCount++;} });
-  var perMemberProfit = memberCount>0 ? Math.round(totalKarzProfit/memberCount) : 0;
-  allMunafa += perMemberProfit;
+  var oldProfitAll=0; purana.forEach(function(m){ oldProfitAll += +m.munafa||0; });
+  var memberCount=countMembers() || 1;
+  var perMemberProfit = Math.round((totalKarzProfit+oldProfitAll)/memberCount);
+  allMunafa = perMemberProfit;
 
   var waText = "👤 #"+no+" "+name+"\nکل بچت: "+allBachat+"\nکل منافع: "+allMunafa+"\nباقی قرض: "+baqiK+"\n";
   if(months.length){ waText+="\nماہ بہ ماہ:\n"; months.forEach(function(x){ waText+=x.k+": جمع "+x.j+" | منافع "+x.mf+"\n"; }); }
