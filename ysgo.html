@@ -7,9 +7,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition:background .3s}
-body[data-theme="green"]{background:#e8f5e9}
-body[data-theme="purple"]{background:#f3e5f5}
-body[data-theme="darkblue"]{background:#e3f2fd}
 
 /* لاگ اِن اسکرین */
 #loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#8b0000,#c62828,#ff6f00);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px}
@@ -18,7 +15,7 @@ body[data-theme="darkblue"]{background:#e3f2fd}
 .loginBox p{margin:0 0 14px;font-size:12px;color:#666}
 .loginBox input{width:100%;padding:12px;margin:6px 0;border:2px solid #0099ff;border-radius:10px;font-size:15px;text-align:left;direction:ltr}
 .passWrap{position:relative;width:100%}
-.passWrap input{padding-right:42px;padding-left:12px}.passWrap button{position:absolute;right:8px;left:auto;top:50%;transform:translateY(-50%);background:transparent;border:0;font-size:18px;cursor:pointer;padding:4px;width:auto;color:#666;z-index:2}
+.passWrap button{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;font-size:18px;cursor:pointer;padding:4px;width:auto;color:#666}
 .loginBox .loginBtn{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#0b9e4f;color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
 .loginBox .err{color:#e53935;font-size:12.5px;font-weight:bold;margin-top:8px;min-height:16px}
 #appBody{display:none}
@@ -231,7 +228,6 @@ td{padding:3px 1px;font-size:11.5px}
   </div>
   <div class="topTools noPrint">
     <button type="button" class="langBtn" id="langBtn" onclick="toggleLang()">English</button>
-    <button type="button" class="thmBtn" onclick="changeTheme()">🎨 رنگ</button>
     <button type="button" class="logoutBtn" onclick="doLogout()">🚪 لاگ آؤٹ</button>
   </div>
 </div>
@@ -429,7 +425,6 @@ var auth = firebase.auth();
 var db = firebase.database();
 
 var lang='ur';
-var themeIdx=0; var themes=['red','green','purple','darkblue'];
 var UR_MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
 var EN_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var dirty=false;
@@ -803,18 +798,13 @@ function toggleLang(){
   });
   render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
 }
-function changeTheme(){
-  themeIdx=(themeIdx+1)%themes.length;
-  document.body.setAttribute('data-theme', themes[themeIdx]);
-  if(themeIdx===0) document.body.removeAttribute('data-theme');
-}
 
 /* ================= ایکشنز ================= */
 function addTodayBatch(){
   pushUndo();
   var arr=cur();
   if(arr.length===0){ popAlert('کوئی ممبر نہیں','پہلے "+ نیا نام" سے ممبر شامل کریں'); return; }
-  var ts=nowStamp();
+  var ts=todayDate();
   arr.forEach(function(m){ if(!m.dt) m.dt=ts; });
   markDirty(); render(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
   popAlert('✅ ہو گیا','آج کی تاریخ ڈال دی گئی!');
@@ -837,7 +827,7 @@ function addGlobalMember(){
 }
 function addKarz(){
   pushUndo();
-  karz.push({date:key(),name:'',karz:'',percent:'',monthly:'',wapis:'',months:{},dueDate:'',dueMonths:'12',emiMode:'normal',type:'member',givenDate:todayDate()});
+  karz.push({date:key(),name:'',karz:'',percent:'',monthly:'',wapis:'',months:{},dueDate:'',dueMonths:'12',emiMode:'withPer',type:'member',givenDate:todayDate()});
   markDirty(); renderKarz(); renderDueList(); updateMonthCash();
 }
 function addPurana(){ pushUndo(); purana.push({name:'',jama:'',munafa:'',karz:''}); markDirty(); renderPurana(); }
@@ -875,7 +865,7 @@ function normalizeKarz(){
     if(m.percent===undefined){m.percent='';}
     if(m.dueDate===undefined){m.dueDate='';}
     if(m.dueMonths===undefined){m.dueMonths='12';}
-    if(m.emiMode===undefined){m.emiMode='normal';}
+    if(m.emiMode===undefined || m.emiMode===''){m.emiMode='withPer';}
     if(m.type===undefined){m.type='member';}
     if(m.givenDate===undefined){m.givenDate='';}
   });
@@ -890,6 +880,12 @@ function nowStamp(){
 function todayDate(){
   var d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dateOnly(value){
+  var v=String(value||'').trim();
+  if(!v) return '';
+  var match=v.match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : v;
 }
 function monthDiff(from,to){ return (to.getFullYear()-from.getFullYear())*12 + (to.getMonth()-from.getMonth()); }
 
@@ -1053,7 +1049,7 @@ function render(){
       else statusHtml = '<span class="absent">🔴 غیر حاضر</span>';
     }
     h+='<tr><td><b>'+esc(no)+'</b></td>'+
-       '<td><span class="dtVal">'+esc(m.dt||'')+'</span></td>'+
+       '<td><span class="dtVal">'+esc(dateOnly(m.dt))+'</span></td>'+
        '<td><input class="n" style="width:100%;border:0;text-align:center;font-size:11px;font-weight:bold;background:transparent" value="'+esc(nm)+'" placeholder="'+(lang==='ur'?'نام':'Name')+'" oninput="upd('+i+',\'name\',this)"></td>'+
        '<td><input type="text" inputmode="numeric" value="'+(m.jama?fmtNum(m.jama):'')+'" placeholder="—" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="formatField(this,'+i+',\'jama\')" oninput="handleMoneyInput(this,'+i+',\'jama\')"></td>'+
        '<td><input type="text" inputmode="numeric" value="'+(m.munafa?fmtNum(m.munafa):'')+'" placeholder="—" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="formatField(this,'+i+',\'munafa\')" oninput="handleMoneyInput(this,'+i+',\'munafa\')"></td>'+
@@ -1141,7 +1137,7 @@ function renderKarz(){
        '<div class="doneBox" style="text-align:center;margin:5px 0">'+(done?'<span class="doneBadge">✅ مکمل — قرض ادا ہو گیا</span>':'')+'</div>'+
        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0">'+
          '<div><small>لیا گیا قرض</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" value="'+(m.karz||'')+'" placeholder="—" oninput="updK('+i+',\'karz\',this)"></div>'+
-         '<div><small>شرحِ منافع فیصد (اپنی مرضی سے)</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" min="0" step="0.01" value="'+(m.percent||'')+'" placeholder="فیصد خود لکھیں" oninput="updK('+i+',\'percent\',this)"><small style="display:block;color:#8a4b00;font-size:10px">کوئی فکس شرح نہیں؛ ہر قرض پر خود فیصد درج کریں۔</small></div>'+
+         '<div><small>شرحِ منافع فیصد</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" type="number" value="'+(m.percent||'')+'" placeholder="8 یا 12" oninput="updK('+i+',\'percent\',this)"></div>'+
          '<div><small>نام</small><input style="width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold" value="'+esc(nm)+'" placeholder="پورا نام" oninput="updK('+i+',\'name\',this)"></div>'+
        '</div>'+
        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0">'+
