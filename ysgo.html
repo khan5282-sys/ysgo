@@ -41,15 +41,8 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition
 .topTools button{padding:7px 12px;border:0;border-radius:9px;font-size:12px;font-weight:bold;cursor:pointer;color:#fff}
 .langBtn{background:#ff9800}.logoutBtn{background:#607d8b}
 
-.quickBar{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
-.quickBar button{flex:1;min-width:120px;padding:12px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:13.5px;cursor:pointer;box-shadow:0 2px 8px #cde}
-.waBtn{background:#25D366}
-.karzTopBtn{background:#ff6a00}
-
-.bar{background:#fff;padding:6px;border-radius:12px;display:flex;gap:6px;margin:8px 0;box-shadow:0 2px 8px #cde;flex-wrap:wrap}
-.bar input{flex:1;min-width:110px;padding:9px;border:1px solid #bcd;border-radius:9px;font-size:14px}
-.bar button{padding:9px;border:0;border-radius:9px;background:#0099ff;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
-.bk{background:#7b1fa2!important}
+.waBar{background:#fff;padding:8px;border-radius:12px;margin:8px 0;box-shadow:0 2px 8px #cde;display:flex}
+.waBar button{flex:1;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;font-size:13.5px;cursor:pointer}
 
 .monthBar{background:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:bold;font-size:15px;box-shadow:0 2px 8px #cde}
 .monthBar select{padding:8px;border-radius:9px;border:2px solid #0099ff;font-size:15px;font-weight:bold;background:#eaf6ff;margin:0 2px}
@@ -64,169 +57,137 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px;transition
 .summary{background:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:bold;line-height:1.6;font-size:12.5px;box-shadow:0 2px 8px #cde}
 .alert{background:#fff3cd;border:2px solid #ff9800;padding:8px;border-radius:12px;text-align:center;font-weight:bold;margin:8px 0;font-size:13px}
 
-h3{padding:9px;border-radius:12px;text-align:center;margin:10px 0 6px;font-size:15px;box-shadow:0 2px 8px #cde;background:#fff}
-h3.cashSec{color:#00695c;border:2px solid #00695c;background:#e0f2f1}
-h3.dueSec{color:#c62828;border:2px solid #c62828;background:#ffebee}
-h3.regSec{color:#0066ff;border:2px solid #0066ff;background:#e3f2fd}
-h3.oldSec{color:#5d4037;border:2px solid #5d4037;background:#efebe9}
-h3.greenSec{color:#0b9e4f;border:2px solid #0b9e4f;background:#e8f5e9}
-h3.yearSec{color:#7b1fa2;border:2px solid #7b1fa2;background:#f3e5f5}
-h3.monthSec{color:#0066ff;border:2px solid #0066ff;background:#e3f2fd}
+/* بڑے کھولنے والے بٹن */
+.openBtn{
+  width:100%;margin:8px 0;padding:13px;
+  border:0;border-radius:11px;color:#fff;
+  font-weight:bold;font-size:14px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.bReg{background:linear-gradient(135deg,#0099ff,#0066ff)}
+.bOld{background:linear-gradient(135deg,#8d6e63,#5d4037)}
+.bMem{background:linear-gradient(135deg,#0b9e4f,#087a3c)}
+.bKarz{background:linear-gradient(135deg,#ff6a00,#ff9800)}
+.bYear{background:linear-gradient(135deg,#7b1fa2,#9c27b0)}
 
-.tableWrap{overflow-x:auto;background:#fff;border-radius:10px;-webkit-overflow-scrolling:touch}
-table{width:100%;background:#fff;border-collapse:collapse;table-layout:fixed}
-th,td{border:1px solid #999;text-align:center;white-space:nowrap;line-height:1.15}
-th{padding:5px 2px;font-size:11px;color:#fff}
-td{padding:3px 1px;font-size:12px}
-
-/* رجسٹر 1 */
-#register1Table{min-width:520px}
-#register1Table th{background:#0099ff}
-#register1Table th:nth-child(1),#register1Table td:nth-child(1){width:22px}
-#register1Table th:nth-child(2),#register1Table td:nth-child(2){width:56px}
-#register1Table th:nth-child(3),#register1Table td:nth-child(3){width:74px}
-#register1Table th:nth-child(4),#register1Table td:nth-child(4){width:44px}
-#register1Table th:nth-child(5),#register1Table td:nth-child(5){width:64px}
-#register1Table th:nth-child(6),#register1Table td:nth-child(6){width:72px}
-#register1Table th:nth-child(7),#register1Table td:nth-child(7){width:54px}
-#register1Table th:nth-child(8),#register1Table td:nth-child(8),#register1Table th:nth-child(9),#register1Table td:nth-child(9){width:28px}
-
-#oldTable th{background:#5d4037}
-#oldTable th:nth-child(1),#oldTable td:nth-child(1){width:24px}
-#oldTable th:nth-child(2),#oldTable td:nth-child(2){width:74px}
-#oldTable th:nth-child(3),#oldTable td:nth-child(3){width:66px}
-#oldTable th:nth-child(4),#oldTable td:nth-child(4){width:70px}
-#oldTable th:nth-child(5),#oldTable td:nth-child(5){width:66px}
-#oldTable th:nth-child(6),#oldTable td:nth-child(6),#oldTable th:nth-child(7),#oldTable td:nth-child(7){width:32px}
-
-#memberTable th{background:#0b9e4f}
-#memberTable th:nth-child(1),#memberTable td:nth-child(1){width:24px}
-#memberTable th:nth-child(2),#memberTable td:nth-child(2){width:66px}
-#memberTable th:nth-child(3),#memberTable td:nth-child(3){width:74px}
-#memberTable th:nth-child(4),#memberTable td:nth-child(4){width:64px}
-#memberTable th:nth-child(5),#memberTable td:nth-child(5){width:70px}
-#memberTable th:nth-child(6),#memberTable td:nth-child(6),#memberTable th:nth-child(7),#memberTable td:nth-child(7){width:32px}
-
-.nameVal{font-weight:600;font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0066ff;cursor:pointer}
-.nameInput{width:100%;border:0;text-align:center;font-size:13px;font-weight:600;background:transparent;color:#0066ff;padding:1px 0}
-.dtVal{font-size:10px;direction:ltr;color:#444}
-.miniBtn{width:100%;padding:2px 0;border:0;border-radius:4px;color:#fff;font-weight:bold;font-size:9px;cursor:pointer;line-height:1.1}
-.editBtn{background:#0b9e4f}.delBtn{background:#e53935}
-.absent{color:#e53935;font-weight:bold;font-size:9px;background:#ffebee;padding:1px 4px;border-radius:5px;display:inline-block;border:1px solid #e53935}
-.present{color:#0b9e4f;font-weight:bold;font-size:9px;background:#e8f5e9;padding:1px 4px;border-radius:5px;display:inline-block;border:1px solid #0b9e4f}
-
-.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.btns button{flex:1;min-width:90px;padding:11px 6px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
-.add{background:#0099ff}.addK{background:#ff6a00}.print{background:#607d8b}.addOld{background:#5d4037}.clean{background:#546e7a}.yearBtn{background:#7b1fa2}
-.saveBtn{background:#0b9e4f;color:#fff;font-weight:bold;font-size:13px;padding:13px}
-.saveBtn.saved{background:#0b9e4f}
-
-.totRow{background:#e3f2fd!important;font-weight:bold}
-.totRow td{font-size:14px;color:#0066ff;font-weight:800;border-top:2px solid #0099ff}
-
-.saveNotice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#0b9e4f;color:#fff;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:12.5px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s}
-.saveNotice.show{opacity:1}
-
-.modalBg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:14px;backdrop-filter:blur(3px)}
+/* ماڈل */
+.modalBg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px;backdrop-filter:blur(2px)}
 .modalBg.open{display:flex}
-.modalBox{background:#fff;border-radius:18px;padding:18px;max-width:360px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 15px 40px rgba(0,0,0,.4);text-align:center;animation:popIn .25s ease-out}
-@keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
-.modalBox h3{margin:0 0 10px;font-size:17px;color:#0066ff;background:transparent;border:0;box-shadow:none;padding:0}
-.modalBox p{margin:0 0 12px;color:#555;font-size:13.5px;line-height:1.6}
-.modalBox input{width:100%;padding:11px;border:2px solid #0099ff;border-radius:10px;font-size:15px;text-align:center;outline:none;margin-bottom:10px}
-.modalBtns{display:flex;gap:8px;margin-top:6px}
-.modalBtns button{flex:1;padding:11px;border:0;border-radius:10px;font-weight:bold;font-size:13.5px;cursor:pointer}
-.btnOk{background:#0b9e4f;color:#fff}.btnCancel{background:#e53935;color:#fff}
-.modalBox table{min-width:auto;font-size:12px}
+.modalBox{background:#fff;border-radius:16px;padding:14px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 15px 40px rgba(0,0,0,.4)}
+.modalBox h3{text-align:center;font-size:16px;color:#0066ff;margin-bottom:8px}
 
-#karzModal .modalBox{max-width:520px;max-height:90vh;text-align:right;top:0}
-#karzModal .modalBox h3{text-align:center}
-.karzModalHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.karzModalHeader button{padding:8px 11px;border:0;border-radius:9px;background:#ff6a00;color:#fff;font-weight:bold;font-size:12px;cursor:pointer}
-.karzModalClose{background:#607d8b!important}
-.karzModalBody{max-height:60vh;overflow-y:auto;padding-left:4px}
-.karzEmpty{text-align:center;padding:16px;color:#888;background:#f5f5f5;border-radius:12px}
+/* ٹیبل */
+.tableWrap{overflow-x:auto;border-radius:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;background:#fff;border-collapse:collapse;table-layout:fixed;min-width:460px}
+th,td{border:1px solid #999;text-align:center;padding:4px 2px;font-size:12px}
+th{background:#0099ff;color:#fff;font-size:11px}
+.nameVal{font-weight:600;font-size:13px;color:#0066ff}
+.totRow{background:#e3f2fd!important;font-weight:800;color:#0066ff}
 
-.karzSummaryCards{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:8px 0}
+.footBtns{display:flex;gap:8px;margin-top:10px}
+.footBtns button{flex:1;padding:11px;border:0;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer}
+.btnSaveAll{background:#0b9e4f;color:#fff}
+.btnCloseAll{background:#607d8b;color:#fff}
+
+/* قرض ماڈل */
+.karzSummaryCards{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:6px 0}
 .karzSummaryCards .sc{border-radius:10px;padding:6px 4px;text-align:center;color:#fff}
 .sc.total{background:#1565c0}.sc.paid{background:#0b9e4f}.sc.left{background:#e53935}.sc.profit{background:#7b1fa2}
 .sc small{display:block;font-size:9px;opacity:.9}.sc b{font-size:13px}
 
-.karzFilterBar{display:flex;gap:5px;margin:6px 0;flex-wrap:wrap}
-.karzFilterBar button{flex:1;min-width:70px;padding:7px;border:1px solid #0099ff;border-radius:8px;background:#fff;color:#0066ff;font-weight:bold;font-size:11px;cursor:pointer}
-.karzFilterBar button.active{background:#0099ff;color:#fff}
+.newLoanBig{
+  width:100%;padding:14px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#ff6a00,#ff9800);
+  color:#fff;font-weight:900;font-size:16px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(255,106,0,.45);margin:8px 0;
+}
 
 .karzSectionTitle{text-align:center;font-weight:bold;font-size:13px;color:#0066ff;background:#e3f2fd;padding:6px;border-radius:9px;margin:10px 0 6px}
-.karzSectionTitle.out{color:#455a64;background:#eceff1}
+.karzSectionTitle.done{color:#0b9e4f;background:#e8f5e9}
 
-.karzCard{background:#fff;border:2px solid #ff6a00;border-radius:14px;padding:10px;margin:8px 0;box-shadow:0 2px 8px #cde;transition:.2s}
-.karzCard.done{border-color:#0b9e4f;background:#f1f8e9}
-.karzHead{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.karzHead b{font-size:14px;color:#222}
+.loanCard{
+  border-radius:12px;padding:10px;margin:9px 0;
+  box-shadow:0 2px 8px #cde;border:2px solid #d0d7de;
+  transition:.2s;
+}
+.loanCard:nth-child(odd){background:#ffffff}
+.loanCard:nth-child(even){background:#f1f4f8}
+.loanCard.late{border-color:#e53935;background:#ffebee!important}
+.loanCard.completed{border-color:#0b9e4f;background:#f1f8e9!important}
+
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.cardHead b{font-size:15px;color:#222}
 .typeBadge{background:#7b1fa2;color:#fff;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:bold}
 .typeBadge.out{background:#455a64}
 .doneBadge{background:#0b9e4f;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:bold}
-.ageTag{font-size:10px;color:#666;background:#f5f5f5;padding:2px 6px;border-radius:6px;border:1px solid #ddd}
-.toggleBtn{padding:5px 9px;border:0;border-radius:8px;background:#0099ff;color:#fff;font-weight:bold;font-size:11px;cursor:pointer}
-.quickPayBtn{padding:5px 9px;border:0;border-radius:8px;background:#0b9e4f;color:#fff;font-weight:bold;font-size:11px;cursor:pointer}
+.lateBadge{background:#e53935;color:#fff;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:bold}
 
-.karzSummary{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:bold}
-.karzSummary span{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:3px 7px;color:#0d47a1}
-.karzSummary .profit{background:#e8f5e9;border-color:#a5d6a7;color:#0b9e4f}
-.karzSummary .baqi{background:#ffebee;border-color:#e53935;color:#c62828}
-.karzSummary .emi{background:#fff3e0;border-color:#ffcc80;color:#e65100}
+.toggleBigBtn{
+  width:100%;margin-top:8px;padding:10px;
+  border:0;border-radius:10px;
+  background:#0099ff;color:#fff;
+  font-weight:bold;font-size:13.5px;cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,153,255,.35);
+}
+.toggleBigBtn.open{background:#607d8b}
 
-.karzDetails{display:none;margin-top:10px;border-top:2px dashed #ccc;padding-top:8px}
-.karzDetails.open{display:block}
-.detailSection{background:#f9fbff;border:1px solid #dbeafe;border-radius:10px;padding:8px;margin-bottom:8px}
-.detailSection h4{font-size:12px;color:#0066ff;margin-bottom:6px;text-align:center;background:#e3f2fd;padding:4px;border-radius:6px}
+.sumLine{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:bold}
+.sumLine span{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:3px 7px;color:#0d47a1}
+.sumLine .profit{background:#e8f5e9;border-color:#a5d6a7;color:#0b9e4f}
+.sumLine .baqi{background:#ffebee;border-color:#e53935;color:#c62828}
+.sumLine .emi{background:#fff3e0;border-color:#ffcc80;color:#e65100}
+
+.details{display:none;margin-top:10px;border-top:2px dashed #ccc;padding-top:8px}
+.details.open{display:block}
+.secBox{background:#f9fbff;border:1px solid #dbeafe;border-radius:10px;padding:8px;margin-bottom:8px}
+.secBox h4{font-size:12px;color:#0066ff;margin-bottom:6px;text-align:center;background:#e3f2fd;padding:4px;border-radius:6px}
 
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
 label{font-size:10px;color:#666;display:block;text-align:center;margin-bottom:2px}
-input,select{width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;background:#fff}
+input,select,textarea{width:100%;padding:7px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;background:#fff}
 input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;display:block}
 
-.newLoanNameBox{background:#fff7e6;border:2px dashed #ff6a00;border-radius:12px;padding:10px;margin:8px 0}
-.newLoanNameBox .actions{display:flex;gap:6px;margin-top:8px}
-.newLoanNameBox .actions button{flex:1;padding:9px;border:0;border-radius:8px;font-weight:bold;font-size:12.5px;cursor:pointer}
-.btnContinue{background:#0b9e4f;color:#fff}
-.btnCancelNew{background:#e53935;color:#fff}
-
-.typeSwitchWrap{display:flex;gap:5px;justify-content:center;margin:6px 0}
-.typeSwitchWrap button{flex:1;padding:6px;border:1px solid #ffcc80;border-radius:8px;background:#fff;font-weight:bold;font-size:11px;cursor:pointer;color:#555}
-.typeSwitchWrap button.sel{background:#7b1fa2;color:#fff;border-color:#7b1fa2}
-.typeSwitchWrap button.sel.out{background:#455a64;border-color:#455a64}
-
-.karzMonths{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
-.karzMonths div{background:#fff3e0;border:1px solid #ffcc80;border-radius:9px;padding:4px;text-align:center}
-.karzMonths small{font-size:10px;color:#666;display:block}
-.karzMonths input{padding:5px;font-size:12px}
+.nameOnly{width:100%;padding:8px;border:1px solid #ffcc80;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;background:#fff}
 
 .emiBox{background:#e3f2fd;border:1px solid #90caf9;border-radius:9px;padding:6px;margin:6px 0;text-align:center;font-weight:bold;color:#0d47a1;font-size:12px}
 
-.karzTotalBig{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.karzTotalBig div{flex:1;padding:8px;border-radius:10px;text-align:center;font-weight:bold;font-size:13px}
-.karzTotalBig .paidBox{background:#e8f5e9;color:#0b9e4f;border:2px solid #0b9e4f}
-.karzTotalBig .leftBox{background:#ffebee;color:#c62828;border:2px solid #c62828}
-.karzTotalBig .leftBox.zero{background:#e8f5e9;color:#0b9e4f;border-color:#0b9e4f}
+.monthsGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
+.monthsGrid div{background:#fff3e0;border:1px solid #ffcc80;border-radius:9px;padding:4px;text-align:center}
+.monthsGrid small{font-size:10px;color:#666;display:block}
+.monthsGrid input{padding:5px;font-size:12px}
 
-.btnsRow{display:flex;gap:6px;margin-top:8px}
-.btnsRow button{flex:1;padding:8px;border:0;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;color:#fff}
+.totalBig{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.totalBig div{flex:1;padding:8px;border-radius:10px;text-align:center;font-weight:bold;font-size:13px}
+.paidBox{background:#e8f5e9;color:#0b9e4f;border:2px solid #0b9e4f}
+.leftBox{background:#ffebee;color:#c62828;border:2px solid #c62828}
+.leftBox.zero{background:#e8f5e9;color:#0b9e4f;border-color:#0b9e4f}
+
+.noteBox{margin-top:8px;background:#fffde7;border:1px dashed #fbc02d;border-radius:9px;padding:6px}
+.noteBox label{font-size:10px;color:#b26a00;text-align:right;display:block;margin-bottom:3px}
+.noteBox textarea{width:100%;padding:6px;border:1px solid #fbc02d;border-radius:7px;font-size:12px;text-align:right;resize:none;height:38px}
+
+.btnRow{display:flex;gap:6px;margin-top:8px}
+.btnRow button{flex:1;padding:9px;border:0;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;color:#fff}
 .editBtn{background:#0b9e4f}.delBtn{background:#e53935}
-.modalBtns{display:flex;gap:8px;margin-top:8px}
-.modalBtns button{flex:1;padding:11px;border:0;border-radius:9px;font-weight:bold;font-size:12.5px;cursor:pointer}
-.btnSaveAll{background:#0b9e4f;color:#fff}
-.btnCloseAll{background:#607d8b;color:#fff}
 
-.barGraph{display:flex;align-items:flex-end;gap:5px;height:140px;background:#fff;padding:8px;border-radius:12px;margin-top:6px;overflow-x:auto}
-.barItem{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:30px;flex:1;height:100%}
-.barFill{width:100%;background:linear-gradient(180deg,#00bfff,#0066ff);border-radius:5px 5px 0 0;min-height:10px;transition:height .3s}
-.barLbl{font-size:8.5px;color:#555;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40px}
-.barVal{font-size:8.5px;font-weight:bold;color:#0066ff;margin-bottom:2px}
+#helpPopup{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1565c0;color:#fff;padding:10px 18px;border-radius:12px;font-weight:bold;font-size:13px;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.4);display:none;max-width:90%;text-align:center}
+#helpPopup.show{display:block;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 
-.cashBox{background:#e0f2f1;border:2px solid #00695c;border-radius:12px;padding:8px;margin:6px 0;font-size:12px;line-height:1.7}
-.cashBox b{color:#00695c}
+.saveNotice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#0b9e4f;color:#fff;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:12.5px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .3s}
+.saveNotice.show{opacity:1}
+
+.newLoanBox{background:#fff7e6;border:2px dashed #ff6a00;border-radius:12px;padding:10px;margin:8px 0;display:none}
+.newLoanBox .actions{display:flex;gap:6px;margin-top:8px}
+.newLoanBox .actions button{flex:1;padding:9px;border:0;border-radius:8px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.btnContinue{background:#0b9e4f;color:#fff}
+.btnCancelNew{background:#e53935;color:#fff}
+
+/* Edit modal */
+.editModalBox{background:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;box-shadow:0 15px 40px rgba(0,0,0,.4);text-align:center}
+.editModalBox h3{font-size:16px;color:#0066ff;margin-bottom:10px}
+.editModalBox input{width:100%;padding:11px;border:2px solid #0099ff;border-radius:10px;font-size:15px;text-align:center;margin-bottom:10px}
 
 #loader{position:fixed;inset:0;background:#eaf6ff;display:none;align-items:center;justify-content:center;z-index:99998;flex-direction:column;gap:12px}
 #loader.open{display:flex}
@@ -235,21 +196,8 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 
 #updateBanner{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#0066ff;color:#fff;padding:10px 18px;border-radius:12px;font-weight:bold;font-size:13px;z-index:10000;box-shadow:0 6px 20px rgba(0,0,0,.4);display:none}
 #updateBanner.open{display:block;animation:popIn .3s ease-out}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 
-.grid12{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px}
-.grid12 div{background:#f5f5f5;border:1px solid #ddd;border-radius:8px;padding:5px;text-align:center;font-size:11px}
-.grid12 small{display:block;color:#666;font-size:10px}
-.grid12 b{color:#0066ff}
-
-@media print{
-  .noPrint,.bar,.monthBar,.topTools,.waBar,.quickBar,.btns,button,.alert,.onlineBox{display:none!important}
-  body{background:#fff;padding:0}
-  .logoBox{background:#fff!important;color:#000!important;border:2px solid #000}
-  .ysgo-blue span{color:#000!important;text-shadow:none!important}
-  table{font-size:10px}
-  .printFooter{display:block!important;text-align:center;font-size:11px;margin-top:14px;border-top:1px solid #999;padding-top:5px}
-}
-.printFooter{display:none}
 @media(max-width:600px){.ysgo-blue{font-size:40px}}
 </style>
 </head>
@@ -258,7 +206,6 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 <div id="loader"><div class="spin"></div><div style="font-weight:bold;color:#0066ff">لوڈ ہو رہا ہے...</div></div>
 <div id="updateBanner">🔄 ایپ اپڈیٹ ہو گئی ہے! ریفریش کریں</div>
 
-<!-- لاگ اِن -->
 <div id="loginScreen">
   <div class="loginBox">
     <h2>YSGO لاگ اِن</h2>
@@ -292,19 +239,8 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
   </div>
 </div>
 
-<div class="quickBar noPrint">
-  <button type="button" class="waBtn" onclick="sendGroupReminder()" id="waBtnTxt">📢 WhatsApp</button>
-  <button type="button" class="karzTopBtn" onclick="openKarzModal()" id="btnOpenKarz">🏦 Open Loans</button>
-</div>
-
-<div class="bar noPrint">
-  <input id="search" placeholder="🔍 نام تلاش کریں..." oninput="render();renderKarz();renderMemberTotal();renderPurana();renderDueList()">
-  <button type="button" onclick="addTodayBatch()" id="todayBtn">📅 Today</button>
-  <button type="button" class="bk" onclick="undoLast()" id="undoBtn">↩️ Undo</button>
-  <button type="button" class="bk" onclick="exportBackup()" id="bkBtn">💾 Backup</button>
-  <button type="button" class="bk" onclick="document.getElementById('importFile').click()" id="impBtn">📂 Restore</button>
-  <button type="button" onclick="window.print()" id="prnBtn">🖨️ Print</button>
-  <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackup(event)">
+<div class="waBar noPrint">
+  <button type="button" onclick="sendGroupReminder()" id="waBtnTxt">📢 WhatsApp</button>
 </div>
 
 <div class="monthBar">
@@ -328,137 +264,95 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 </div>
 
 <div class="cards">
-  <div class="card blue"><small id="c1l">اس مہینے کل بچت</small><b id="cardBachat">0</b></div>
-  <div class="card orange"><small id="c2l">باقی قرض</small><b id="cardKarz">0</b></div>
-  <div class="card green"><small id="c3l">ہاتھ میں نقد</small><b id="cardCash">0</b></div>
-  <div class="card purple"><small id="c4l">کل جمع</small><b id="cardJama">0</b></div>
-  <div class="card teal"><small id="c5l">کل منافع</small><b id="cardMunafa">0</b></div>
-  <div class="card red"><small id="c6l">ممبر</small><b id="cardMember">0</b></div>
+  <div class="card blue"><small>اس مہینے جمع</small><b id="cardJama">0</b></div>
+  <div class="card green"><small>نقد</small><b id="cardCash">0</b></div>
+  <div class="card orange"><small>باقی قرض</small><b id="cardKarz">0</b></div>
+  <div class="card teal"><small>قرض منافع</small><b id="cardMunafa">0</b></div>
+  <div class="card purple"><small>فی ممبر حصہ</small><b id="cardPerMember">0</b></div>
+  <div class="card red"><small>ممبر</small><b id="cardMember">0</b></div>
 </div>
 
-<div class="card blue" style="margin-bottom:8px"><small>ہر ممبر کا منافع کا حصہ (قرض منافع ÷ ممبر)</small><b id="cardPerMember">0</b></div>
-
-<div class="alert" id="topAlert">سب ٹھیک ہے</div>
 <div class="summary" id="summary"></div>
+<div class="alert" id="topAlert">سب ٹھیک ہے</div>
 
-<h3 class="cashSec" id="hCash">💵 کمیٹی کا ماہانہ گوشوارہ</h3>
-<div class="cashBox" id="monthCashBox"></div>
-
-<h3 class="dueSec" id="hDue">🔔 کون کتنا دینا ہے</h3>
-<div class="tableWrap">
-  <table>
-    <thead><tr>
-      <th style="background:#c62828">#</th>
-      <th style="background:#c62828">نام</th>
-      <th style="background:#c62828">قسم</th>
-      <th style="background:#c62828">ماہانہ قسط</th>
-      <th style="background:#c62828">باقی رقم</th>
-    </tr></thead>
-    <tbody id="dueList"></tbody>
-  </table>
-</div>
-
-<h3 class="regSec" id="hReg1">📒 Register 1 - جمع اور بچت</h3>
-<div class="tableWrap">
-  <table id="register1Table">
-    <thead><tr>
-      <th>#</th><th>تاریخ</th><th>نام</th><th>جمع</th><th>قرض منافع</th><th>کل بچت</th><th>حالت</th><th>Edit</th><th>Delete</th>
-    </tr></thead>
-    <tbody id="list"></tbody>
-  </table>
-</div>
-<div class="btns noPrint">
-  <button type="button" class="add" onclick="addMember()" id="btnAddM">+ New Name</button>
-  <button type="button" class="saveBtn" id="saveBtn1" onclick="saveAll(this)">💾 Save</button>
-</div>
-
-<h3 class="oldSec" id="hOld">📚 Old Account - 2027 سے پہلے</h3>
-<div class="tableWrap">
-  <table id="oldTable">
-    <thead><tr>
-      <th style="background:#5d4037">#</th><th style="background:#5d4037">نام</th><th style="background:#5d4037">پرانا جمع</th>
-      <th style="background:#5d4037">پرانا بچت</th><th style="background:#5d4037">پرانا قرض</th><th style="background:#5d4037">Edit</th><th style="background:#5d4037">Delete</th>
-    </tr></thead>
-    <tbody id="puranaList"></tbody>
-  </table>
-</div>
-<div class="btns noPrint">
-  <button type="button" class="addOld" onclick="addPurana()" id="btnAddOld">+ Old Name</button>
-  <button type="button" class="saveBtn" id="saveBtn2" onclick="saveAll(this)">💾 Save</button>
-</div>
-
-<h3 class="greenSec" id="hMem">👥 ہر ممبر کی کل بچت اور منافع</h3>
-<div class="tableWrap">
-  <table id="memberTable">
-    <thead><tr>
-      <th style="background:#0b9e4f">#</th><th style="background:#0b9e4f">نام</th><th style="background:#0b9e4f">کل بچت</th>
-      <th style="background:#0b9e4f">منافع</th><th style="background:#0b9e4f">باقی قرض</th>
-      <th style="background:#0b9e4f">Edit</th><th style="background:#0b9e4f">Delete</th>
-    </tr></thead>
-    <tbody id="memberTotal"></tbody>
-  </table>
-</div>
-
-<div id="graphWrap" style="background:#fff;padding:8px;border-radius:12px;margin-top:8px;box-shadow:0 2px 8px #cde">
-  <div style="text-align:center;font-weight:bold;color:#0066ff;font-size:13px" id="graphTitle">📊 ممبروں کی کل بچت</div>
-  <div class="barGraph" id="bachatGraph"></div>
-</div>
-
-<div class="btns noPrint">
-  <button type="button" class="add" onclick="addGlobalMember()" id="btnAddGlob">+ New Member</button>
-  <button type="button" class="clean" onclick="cleanEmpty()" id="btnClean">🧹 Clean</button>
-  <button type="button" class="saveBtn" id="saveBtn4" onclick="saveAll(this)">💾 Save</button>
-</div>
-
-<h3 class="yearSec" id="hYear">📊 Annual Report</h3>
-<div class="cashBox" id="yearReportBox"></div>
-<div class="btns noPrint">
-  <button type="button" class="yearBtn" onclick="generateYearReport()" id="btnYear">📊 Show Annual Report</button>
-</div>
-
-<h3 class="monthSec" id="hMonthSum">📅 Monthly Summary</h3>
-<div class="tableWrap">
-  <table>
-    <thead><tr>
-      <th style="background:#0066ff">Month - Year</th><th style="background:#0066ff">Members</th>
-      <th style="background:#0066ff">Total Deposit</th><th style="background:#0066ff">Total Savings</th>
-    </tr></thead>
-    <tbody id="monthSummary"></tbody>
-  </table>
-</div>
-
-<div class="btns noPrint">
-  <button type="button" class="print" onclick="window.print()" id="btnPrn2">🖨️ Print</button>
-  <button type="button" class="bk" onclick="exportBackup()" id="btnBk2">💾 Backup</button>
-</div>
+<button class="openBtn bReg" onclick="openM('regModal')">📒 Register 1 کھولیں</button>
+<button class="openBtn bOld" onclick="openM('oldModal')">📚 پرانا حساب کھولیں</button>
+<button class="openBtn bMem" onclick="openM('memModal')">👥 ممبر لسٹ کھولیں</button>
+<button class="openBtn bKarz" onclick="openM('karzModal')">🏦 قرض کھولیں</button>
+<button class="openBtn bYear" onclick="openM('yearModal')">📊 سالانہ رپورٹ</button>
 
 <div class="printFooter" id="printFooter"></div>
 
-<!-- پروفائل -->
-<div class="modalBg" id="profileModal" onclick="if(event.target===this)closeProfile()">
+<!-- Register 1 ماڈل -->
+<div class="modalBg" id="regModal" onclick="if(event.target===this)closeM('regModal')">
   <div class="modalBox">
-    <h3 id="profileTitle">👤 Member Record</h3>
-    <div id="profileBody" style="text-align:right"></div>
-    <button type="button" class="btnCancel" style="width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;font-weight:bold;cursor:pointer" onclick="closeProfile()">Close</button>
+    <h3>📒 Register 1 — جمع و بچت</h3>
+    <div class="tableWrap">
+      <table id="register1Table">
+        <thead><tr>
+          <th>#</th><th>نام</th><th>جمع</th><th>قرض منافع</th><th>کل بچت</th><th>حالت</th><th>Edit</th>
+        </tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <button style="flex:1;padding:10px;border:0;border-radius:9px;background:#0099ff;color:#fff;font-weight:bold;cursor:pointer" onclick="addMember()">+ New Name</button>
+    </div>
+    <div class="footBtns">
+      <button class="btnSaveAll" onclick="saveAll(this)">💾 Save</button>
+      <button class="btnCloseAll" onclick="closeM('regModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- پرانا حساب -->
+<div class="modalBg" id="oldModal" onclick="if(event.target===this)closeM('oldModal')">
+  <div class="modalBox">
+    <h3>📚 پرانا حساب — 2027 سے پہلے</h3>
+    <div class="tableWrap">
+      <table id="oldTable">
+        <thead><tr>
+          <th>#</th><th>نام</th><th>پرانا جمع</th><th>پرانا قرض</th><th>Edit</th>
+        </tr></thead>
+        <tbody id="puranaList"></tbody>
+      </table>
+    </div>
+    <div class="footBtns">
+      <button class="btnSaveAll" onclick="saveAll(this)">💾 Save</button>
+      <button class="btnCloseAll" onclick="closeM('oldModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ممبر لسٹ -->
+<div class="modalBg" id="memModal" onclick="if(event.target===this)closeM('memModal')">
+  <div class="modalBox">
+    <h3>👥 ہر ممبر کی کل بچت</h3>
+    <div class="tableWrap">
+      <table id="memberTable">
+        <thead><tr>
+          <th>#</th><th>نام</th><th>کل بچت</th><th>منافع</th><th>باقی قرض</th><th>Edit</th>
+        </tr></thead>
+        <tbody id="memberTotal"></tbody>
+      </table>
+    </div>
+    <div class="footBtns">
+      <button class="btnSaveAll" onclick="saveAll(this)">💾 Save</button>
+      <button class="btnCloseAll" onclick="closeM('memModal')">Close</button>
+    </div>
   </div>
 </div>
 
 <!-- قرض ماڈل -->
 <div class="modalBg" id="karzModal" onclick="if(event.target===this)closeKarzModal()">
   <div class="modalBox">
-    <div class="karzModalHeader">
-      <h3 style="margin:0">🏦 Loan Account</h3>
-      <button class="karzModalClose" onclick="closeKarzModal()">Close</button>
-    </div>
-
+    <h3>🏦 قرض کا حساب</h3>
     <div class="karzSummaryCards" id="karzSummaryCards"></div>
-
-    <button class="newLoanBigBtn" onclick="showNewLoanBox()" id="btnNewLoan">➕ New Loan</button>
-
-    <div class="newLoanNameBox" id="newLoanBox" style="display:none">
-      <h4 style="text-align:center;color:#ff6a00;font-size:13px;margin-bottom:6px">Name & Type</h4>
+    <button class="newLoanBig" onclick="showNewLoanBox()">➕ New Loan</button>
+    <div class="newLoanBox" id="newLoanBox">
+      <h4 style="text-align:center;color:#ff6a00;font-size:13px;margin-bottom:6px">نام اور قسم</h4>
       <div class="row2">
-        <div><label>نام</label><input id="newLoanName" type="text" placeholder="قرض لینے والے کا نام" autocomplete="off"></div>
+        <div><label>نام</label><input class="nameOnly" id="newLoanName" type="text" placeholder="نام" autocomplete="off"></div>
         <div><label>قسم</label>
           <select id="newLoanType">
             <option value="member">ممبر</option>
@@ -466,34 +360,61 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
           </select>
         </div>
       </div>
-      <div class="actions">
+      <div class="actions" style="display:flex;gap:6px;margin-top:8px">
         <button class="btnContinue" onclick="continueNewLoan()">Continue</button>
         <button class="btnCancelNew" onclick="hideNewLoanBox()">Cancel</button>
       </div>
     </div>
-
-    <div class="karzFilterBar">
-      <button class="active" id="fltActive" onclick="setKarzFilter('active')">Active</button>
-      <button id="fltDone" onclick="setKarzFilter('done')">Completed</button>
-      <button id="fltAll" onclick="setKarzFilter('all')">All</button>
-    </div>
-
-    <div class="karzModalBody" id="karzCards"></div>
-
-    <div class="modalBtns">
+    <div id="karzCards"></div>
+    <div class="footBtns">
       <button class="btnSaveAll" onclick="saveAll(this)">💾 Save</button>
       <button class="btnCloseAll" onclick="closeKarzModal()">Close</button>
     </div>
   </div>
 </div>
 
+<!-- سالانہ رپورٹ -->
+<div class="modalBg" id="yearModal" onclick="if(event.target===this)closeM('yearModal')">
+  <div class="modalBox">
+    <h3>📊 سالانہ رپورٹ</h3>
+    <div id="yearReportBox"></div>
+    <div class="footBtns">
+      <button class="btnSaveAll" onclick="generateYearReport()">📊 Show Report</button>
+      <button class="btnCloseAll" onclick="closeM('yearModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- پروفائل -->
+<div class="modalBg" id="profileModal" onclick="if(event.target===this)closeProfile()">
+  <div class="modalBox">
+    <h3 id="profileTitle">👤 Member Record</h3>
+    <div id="profileBody" style="text-align:right"></div>
+    <div class="footBtns">
+      <button class="btnCloseAll" onclick="closeProfile()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit modal (صرف نام/رقم) -->
+<div class="modalBg" id="editModal">
+  <div class="editModalBox">
+    <h3>✏️ Edit</h3>
+    <input id="editInput" type="text" placeholder="نام یا رقم">
+    <div class="footBtns" style="display:flex;gap:8px">
+      <button class="btnCloseAll" onclick="closeEdit()">Cancel</button>
+      <button class="btnSaveAll" onclick="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- پاپ اپ -->
 <div class="modalBg" id="popupModal">
-  <div class="modalBox">
+  <div class="editModalBox">
     <h3 id="popupTitle">پیغام</h3>
     <p id="popupMsg"></p>
     <input id="popupInput" style="display:none">
-    <div class="modalBtns" id="popupBtns"></div>
+    <div class="footBtns" id="popupBtns" style="display:flex;gap:8px"></div>
   </div>
 </div>
 </div>
@@ -503,7 +424,7 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-var APP_VERSION = '2.1.0';
+var APP_VERSION = '3.0.0';
 var firebaseConfig = {
   apiKey: "AIzaSyCforfA2TAONk7134zn49IhHA7T4lnkCb4",
   authDomain: "ysgo-20f3d.firebaseapp.com",
@@ -527,8 +448,8 @@ var cloudReady=false;
 var currentUserEmail='';
 var onlineRef=null;
 var versionRef=null;
-var karzFilter='active';
-var openKarzIndex=-1;
+var openKarzId=null;
+var editingCtx=null;
 
 function norm(n){return (n||'').trim().toLowerCase();}
 function show(v){ if(!v || +v===0){ return ''; } return v; }
@@ -552,12 +473,12 @@ function showModal(opt){
     } else { inp.style.display='none'; }
     btns.innerHTML='';
     if(opt.cancelText !== null){
-      var b1=document.createElement('button'); b1.className='btnCancel';
+      var b1=document.createElement('button'); b1.className='btnCloseAll';
       b1.innerText = opt.cancelText || 'Cancel';
       b1.onclick = function(){ bg.classList.remove('open'); resolve(null); };
       btns.appendChild(b1);
     }
-    var b2=document.createElement('button'); b2.className = opt.okClass || 'btnOk';
+    var b2=document.createElement('button'); b2.className = 'btnSaveAll';
     b2.innerText = opt.okText || 'OK';
     b2.onclick = function(){ var v = opt.input ? inp.value : true; bg.classList.remove('open'); resolve(v); };
     btns.appendChild(b2);
@@ -568,21 +489,16 @@ function popAlert(title,msg){ return showModal({title:title,msg:msg,cancelText:n
 function popConfirm(title,msg,okText,cancelText){ return showModal({title:title,msg:msg,okText:okText||'Yes',cancelText:cancelText||'No'}); }
 function popPrompt(title,msg,defVal,placeholder,inputType){ return showModal({title:title,msg:msg,input:true,defaultVal:defVal,placeholder:placeholder,inputType:inputType}); }
 
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+
 var memberNumbers={};
 function buildNumbers(){
   memberNumbers={}; var allNames=[];
   function addN(n){ if(!n)return; var k=norm(n); if(!memberNumbers[k]){ memberNumbers[k]=allNames.length+1; allNames.push(k); } }
   purana.forEach(function(m){ addN(m.name); });
   Object.values(store).forEach(function(arr){ arr.forEach(function(m){ addN(m.name); }); });
-  // باہر والے کا نام نمبر لسٹ میں نہیں آئے گا
   karz.forEach(function(m){ if((m.type||'member')==='member') addN(m.name); });
-}
-function isMemberName(name){
-  var n=norm(name); if(!n) return false;
-  var found=false;
-  purana.forEach(function(m){ if(norm(m.name)===n) found=true; });
-  Object.values(store).forEach(function(arr){ arr.forEach(function(m){ if(norm(m.name)===n) found=true; }); });
-  return found;
 }
 function numOf(n){ var k=norm(n); return memberNumbers[k]||''; }
 function setSync(txt,off){
@@ -657,8 +573,7 @@ function startCloud(){
     normalizeKarz(); buildNumbers(); cloudReady=true; dirty=false;
     document.getElementById('loader').classList.remove('open');
     setSync('☁️ Cloud Live',false);
-    setSaveButtons(false);
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
+    renderAll();
   }, function(err){
     cloudReady=false;
     document.getElementById('loader').classList.remove('open');
@@ -695,25 +610,18 @@ function pushCloud(){
     updatedBy: currentUserEmail
   }).catch(function(err){ setSync('⚠️ Save error: '+(err.code||''),true); });
 }
-function setSaveButtons(saved){
-  ['saveBtn1','saveBtn2','saveBtn4'].forEach(function(id){
-    var b=document.getElementById(id); if(!b) return;
-    if(saved){ b.classList.add('saved'); b.innerText='✅ Saved'; }
-    else { b.classList.remove('saved'); b.innerText='💾 Save'; }
-  });
-}
+function setSaveButtons(){}
 function markDirty(){
-  dirty=true; setSaveButtons(false);
-  autoSave();
+  dirty=true;
+  scheduleSave();
 }
-var autoTimer=null;
-function autoSave(){
-  clearTimeout(autoTimer);
-  autoTimer=setTimeout(function(){
-    try{ localStorage.setItem('YSGO_LASTSAVE', nowStamp()); }catch(e){}
+var saveTimer=null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
     saveAllSilent();
     showSaveNotice();
-  }, 400);
+  }, 12000);
 }
 function showSaveNotice(){
   var n=document.getElementById('saveNotice');
@@ -729,42 +637,27 @@ function showSaveNotice(){
 }
 function saveAllSilent(){
   dirty=false;
-  setSaveButtons(true); pushCloud();
+  pushCloud();
 }
 function pushUndo(){
   try{ undoStack.push(JSON.stringify({store:store,karz:karz,purana:purana})); if(undoStack.length>10) undoStack.shift(); }catch(e){}
 }
-function undoLast(){
-  if(undoStack.length===0){ popAlert('کچھ نہیں','واپس لینے کے لیے کچھ نہیں ہے'); return; }
-  popConfirm('تصدیق','کیا آخری تبدیلی واپس لے لی جائے؟','Yes','No').then(function(r){
-    if(!r) return;
-    var d=JSON.parse(undoStack.pop()); store=d.store; karz=d.karz; purana=d.purana;
-    normalizeKarz(); buildNumbers(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
-  });
+function renderAll(){
+  render(); renderKarz(); renderPurana(); renderMemberTotal(); updateMonthCash(); updateSummary(); updateKarzButton();
 }
-function shiftMonth(dir){
-  var mi=UR_MONTHS.indexOf(document.getElementById('monthSel').value);
-  var yi=document.getElementById('yearSel');
-  mi+=dir;
-  if(mi<0){ mi=11; yi.selectedIndex=Math.max(0,yi.selectedIndex-1); }
-  if(mi>11){ mi=0; yi.selectedIndex=Math.min(yi.options.length-1,yi.selectedIndex+1); }
-  document.getElementById('monthSel').value=UR_MONTHS[mi];
-  changeMonth();
-}
-function changeMonth(){ buildNumbers(); render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton(); }
 
 /* ===== مددگار ===== */
 function getPer(m){var p=+m.percent||0; var k=+m.karz||0; return Math.round(k*p/100);}
 function normalizeKarz(){
   karz.forEach(function(m){
     if(!m.months){m.months={};}
-    if(m.percent===undefined){m.percent='';}
+    if(m.percent===undefined){m.percent=0;}
     if(m.dueDate===undefined){m.dueDate='';}
     if(m.dueMonths===undefined){m.dueMonths='12';}
     if(m.emiMode===undefined || m.emiMode===''){m.emiMode='withPer';}
     if(m.type===undefined){m.type='member';}
     if(m.givenDate===undefined){m.givenDate='';}
+    if(m.note===undefined){m.note='';}
   });
 }
 function key(){return document.getElementById('monthSel').value+' '+document.getElementById('yearSel').value;}
@@ -778,41 +671,12 @@ function todayDate(){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
 function dateOnly(value){ var v=String(value||'').trim(); if(!v) return ''; var m=v.match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : v; }
-function monthDiff(from,to){ return (to.getFullYear()-from.getFullYear())*12 + (to.getMonth()-from.getMonth()); }
-function daysSince(dstr){
-  if(!dstr) return 0;
-  var d=new Date(dstr); if(isNaN(d)) return 0;
-  var today=new Date(); today.setHours(0,0,0,0); d.setHours(0,0,0,0);
-  return Math.floor((today-d)/(1000*60*60*24));
-}
 function getEmi(m){
   var k=+m.karz||0; var per=getPer(m); var total=k+per;
   var mode=m.emiMode||'normal'; var months=+m.dueMonths||0;
-  if(mode==='byDate'){
-    if(m.dueDate){
-      var today=new Date(); today.setHours(0,0,0,0);
-      var dd=new Date(m.dueDate);
-      if(!isNaN(dd) && dd>today){ var n=monthDiff(today,dd); if(n>0) return Math.ceil(total/n); }
-    }
-    return 0;
-  }
   if(months<=0) return 0;
   if(mode==='withPer') return Math.ceil(total/months);
   return Math.ceil(k/months);
-}
-function countPaidMonths(m){
-  var emi=getEmi(m); var paid=0;
-  if(emi>0){ UR_MONTHS.forEach(function(mn){ if((+m.months[mn]||0) >= emi) paid++; }); }
-  return paid;
-}
-function remainingMonths(m){
-  var k=+m.karz||0; var per=getPer(m); var tot=0;
-  if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
-  var baqi=k+per-tot;
-  if(baqi<=0 && k>0) return 0;
-  var total=+m.dueMonths||0; if(total<=0) return 0;
-  var paid=countPaidMonths(m); var rem=total-paid;
-  return rem<0?0:rem;
 }
 function getKarzProfit(m){
   var k=+m.karz||0; var per=getPer(m); var tot=0;
@@ -829,480 +693,120 @@ function countMembers(){
   purana.forEach(function(m){ if(m.name && !seen[norm(m.name)]){seen[norm(m.name)]=1; c++;} });
   return c;
 }
+function isLate(m){
+  var k=+m.karz||0; if(k<=0) return false;
+  var per=getPer(m); var tot=0;
+  if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+  var baqi=k+per-tot; if(baqi<=0) return false;
+  var emi=getEmi(m); if(!emi) return false;
+  // اگر کوئی مہینہ گزر گیا اور قسط نہیں آئی تو لیٹ
+  var nowM=UR_MONTHS[new Date().getMonth()];
+  var paid=0; UR_MONTHS.forEach(function(mn){ if((+m.months[mn]||0)>=emi) paid++; });
+  return paid < monthsPassedSince(m.givenDate||todayDate());
+}
+function monthsPassedSince(dstr){
+  if(!dstr) return 0;
+  var d=new Date(dstr); if(isNaN(d)) return 0;
+  var today=new Date();
+  return Math.max(0, (today.getFullYear()-d.getFullYear())*12 + (today.getMonth()-d.getMonth()));
+}
 
 /* ===== ایکشنز ===== */
-function addTodayBatch(){
-  pushUndo(); var arr=cur();
-  if(arr.length===0){ popAlert('کوئی ممبر نہیں','پہلے "+ New Name" دبائیں'); return; }
-  var ts=todayDate(); arr.forEach(function(m){ if(!m.dt) m.dt=ts; });
-  markDirty(); render(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
-  popAlert('✅ ہو گیا','آج کی تاریخ ڈال دی گئی!');
-}
 function addMember(){
-  pushUndo(); cur().push({name:'',jama:'',munafa:'',dt:''});
-  markDirty(); render(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
+  pushUndo();
+  cur().push({name:'', jama:'', dt:''});
+  markDirty(); render();
 }
-function addGlobalMember(){
-  popPrompt('نیا ممبر','نئے ممبر کا نام لکھیں:','','پورا نام').then(function(nn){
-    if(!nn) return; nn=nn.trim(); if(!nn) return;
-    pushUndo();
-    cur().push({name:nn, jama:'', munafa:'', dt:''});
-    purana.push({name:nn, jama:'', munafa:'', karz:''});
-    buildNumbers(); markDirty(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
-    popAlert('✅ شامل','ممبر شامل ہو گیا: '+nn);
-  });
-}
-function addPurana(){ pushUndo(); purana.push({name:'',jama:'',munafa:'',karz:''}); markDirty(); renderPurana(); }
-
-function upd(i,field,el){cur()[i][field]=el.value; markDirty(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();}
-function updK(i,field,el){
-  karz[i][field]=el.value; markDirty(); updateSummary(); renderMemberTotal(); renderDueList(); updateMonthCash();
-  if(field==='karz' || field==='percent'){ updateKarzTotals(i); }
-}
-function updateKarzTotals(i){
-  var m=karz[i]; var k=+m.karz||0; var per=getPer(m); var tot=0;
-  if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
-  var baqi=k+per-tot; var emi=getEmi(m); var rem=remainingMonths(m);
-  var card=document.getElementById('karzCard'+i); if(!card) return;
-  var profitLine=card.querySelector('.profitLine');
-  if(profitLine){ profitLine.innerHTML='منافع: '+fmtNum(per)+' | قرض + منافع: '+fmtNum(k+per); }
-  var totalBig=card.querySelector('.karzTotalBig');
-  if(totalBig){
-    totalBig.innerHTML='<div class="paidBox">کل واپس<br>'+fmtNum(tot)+'</div><div class="leftBox'+(baqi<=0?' zero':'')+'">باقی رقم<br>'+fmtNum(baqi)+'</div>';
-  }
-  var emiBox=card.querySelector('.emiBox');
-  if(emiBox){ emiBox.innerHTML = emi>0 ? ('📆 ہر مہینے: '+fmtNum(emi)+' | کل مہینے: '+(m.dueMonths||'-')+' | باقی: '+rem) : ''; }
-  var doneBox=card.querySelector('.doneBox');
-  if(doneBox){
-    doneBox.innerHTML = (baqi<=0 && k>0) ? ('<span class="doneBadge">✅ مکمل</span>') : '';
-    if(baqi<=0 && k>0){ card.classList.add('done'); } else { card.classList.remove('done'); }
-  }
-}
-function updP(i,field,el){purana[i][field]=el.value; markDirty(); updateSummary(); renderMemberTotal(); autoSave();}
-function updMonth(i,month,el){if(!karz[i].months){karz[i].months={};} karz[i].months[month]=el.value; markDirty(); updateSummary(); renderMemberTotal(); updateKarzTotals(i); renderDueList(); updateMonthCash(); render(); autoSave();}
-
-function editMember(oldName){
-  popPrompt('Edit','درست نیا نام لکھیں:',oldName,'نام').then(function(nn){
-    if(!nn)return; nn=nn.trim(); if(!nn)return; pushUndo();
-    purana.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});
-    Object.values(store).forEach(function(arr){arr.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});});
-    karz.forEach(function(m){if(norm(m.name)===norm(oldName))m.name=nn;});
-    buildNumbers(); markDirty(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList();
-  });
-}
-function deleteMember(oldName){
-  popConfirm('Delete','کیا یہ نام پورے حساب سے حذف کر دیا جائے؟<br><b>'+esc(oldName)+'</b>','Yes','No').then(function(r){
-    if(!r)return; pushUndo();
-    purana=purana.filter(function(m){return norm(m.name)!==norm(oldName);});
-    Object.values(store).forEach(function(arr){for(var i=arr.length-1;i>=0;i--){if(norm(arr[i].name)===norm(oldName))arr.splice(i,1);}});
-    karz=karz.filter(function(m){return norm(m.name)!==norm(oldName);});
-    buildNumbers(); markDirty(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList();
-  });
-}
-function editRegister1(i){
-  popPrompt('Edit','درست نیا نام لکھیں:',cur()[i].name||'','نام').then(function(nn){
-    if(!nn)return; pushUndo(); cur()[i].name=nn.trim(); buildNumbers(); markDirty(); saveAllSilent();
-    render(); renderMemberTotal(); renderMonthSummary(); renderDueList();
-  });
-}
-function deleteRegister1(i){
-  popConfirm('Delete','کیا یہ نام حذف کر دیا جائے؟<br><b>'+esc(cur()[i].name||'')+'</b>','Yes','No').then(function(r){
-    if(!r)return; pushUndo(); cur().splice(i,1); markDirty(); saveAllSilent();
-    render(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
-  });
-}
-function editPurana(i){
-  popPrompt('Edit','درست نیا نام لکھیں:',purana[i].name||'','نام').then(function(nn){
-    if(!nn)return; pushUndo(); purana[i].name=nn.trim(); buildNumbers(); markDirty(); saveAllSilent();
-    renderPurana(); renderMemberTotal();
-  });
-}
-function deletePurana(i){
-  popConfirm('Delete','کیا یہ پرانا نام حذف کر دیا جائے؟<br><b>'+esc(purana[i].name||'')+'</b>','Yes','No').then(function(r){
-    if(!r)return; pushUndo(); purana.splice(i,1); markDirty(); saveAllSilent();
-    renderPurana(); updateSummary(); renderMemberTotal();
-  });
-}
-function editKarz(i){
-  popPrompt('Edit','درست نیا نام لکھیں:',karz[i].name||'','نام').then(function(nn){
-    if(!nn)return; pushUndo(); karz[i].name=nn.trim(); buildNumbers(); markDirty(); saveAllSilent();
-    renderKarz(); renderMemberTotal(); renderDueList();
-  });
-}
-function deleteKarz(i){
-  popConfirm('Delete','کیا یہ قرض کا ریکارڈ حذف کر دیا جائے؟<br><b>'+esc(karz[i].name||'')+'</b>','Yes','No').then(function(r){
-    if(!r)return; pushUndo(); karz.splice(i,1); markDirty(); saveAllSilent();
-    renderKarz(); updateSummary(); renderMemberTotal(); renderDueList(); updateMonthCash(); render(); updateKarzButton();
-  });
-}
-function cleanEmpty(){
-  popConfirm('Clean','خالی ریکارڈ صاف کر دیے جائیں؟','Yes','No').then(function(r){
-    if(!r)return; pushUndo();
-    Object.keys(store).forEach(function(k){ store[k]=store[k].filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!=='';}); });
-    karz=karz.filter(function(m){return (m.name||'').trim()!==''||(m.karz||'')!=='';});
-    purana=purana.filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!==''||(m.karz||'')!=='';});
-    markDirty(); saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
-    popAlert('✅ صاف','خالی ریکارڈ صاف ہو گئے!');
-  });
+function addPurana(){
+  pushUndo();
+  purana.push({name:'', jama:'', karz:''});
+  markDirty(); renderPurana();
 }
 function saveAll(btn){
-  try{
-    store[key()]=cur().filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!=='';});
-    karz=karz.filter(function(m){return (m.name||'').trim()!==''||(m.karz||'')!=='';});
-    purana=purana.filter(function(m){return (m.name||'').trim()!==''||(m.jama||'')!==''||(m.munafa||'')!==''||(m.karz||'')!=='';});
-    buildNumbers();
-    saveAllSilent();
-    render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
-    popAlert('✅ محفوظ','کلاؤڈ اور فون میں محفوظ ہو گیا!');
-  }catch(e){ popAlert('مسئلہ','محفوظ کرنے میں مسئلہ'); }
+  pushCloud();
+  showSaveNotice();
 }
 
-function exportBackup(){
-  var data={store:store,karz:karz,purana:purana};
-  var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  var d=new Date();
-  a.download='YSGO-Backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
-  a.click();
-  popAlert('✅ Backup','بیک اَپ تیار!');
+function shiftMonth(dir){
+  var mi=UR_MONTHS.indexOf(document.getElementById('monthSel').value);
+  var yi=document.getElementById('yearSel');
+  mi+=dir;
+  if(mi<0){ mi=11; yi.selectedIndex=Math.max(0,yi.selectedIndex-1); }
+  if(mi>11){ mi=0; yi.selectedIndex=Math.min(yi.options.length-1,yi.selectedIndex+1); }
+  document.getElementById('monthSel').value=UR_MONTHS[mi];
+  changeMonth();
 }
-function importBackup(e){
-  var f=e.target.files[0]; if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){
-    try{
-      var d=JSON.parse(r.result);
-      if(d.store)store=d.store;
-      if(d.karz)karz=d.karz;
-      if(d.purana)purana=d.purana;
-      normalizeKarz(); buildNumbers(); saveAllSilent();
-      render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
-      popAlert('✅ Restored','بیک اَپ بحال ہو گیا!');
-    }catch(err){ popAlert('Invalid','فائل درست نہیں'); }
-  };
-  r.readAsText(f);
+
+/* 48. نام خودکار اگلے مہینے میں کاپی ہوں */
+function autoFillNames(){
+  var k=key();
+  if(store[k] && store[k].length>0) return;
+  var keys=Object.keys(store).filter(function(x){ return store[x] && store[x].length>0; });
+  if(keys.length===0) return;
+  keys.sort(function(a,b){
+    var pa=a.split(' '), pb=b.split(' ');
+    var ya=+pa[1]||0, yb=+pb[1]||0;
+    if(ya!==yb) return ya-yb;
+    return UR_MONTHS.indexOf(pa[0])-UR_MONTHS.indexOf(pb[0]);
+  });
+  var curY=+document.getElementById('yearSel').value||0;
+  var curM=UR_MONTHS.indexOf(document.getElementById('monthSel').value);
+  var prev=null;
+  for(var i=0;i<keys.length;i++){
+    var p=keys[i].split(' '); var y=+p[1]||0, m=UR_MONTHS.indexOf(p[0]);
+    if(y<curY || (y===curY && m<curM)){ prev=keys[i]; }
+  }
+  if(!prev) prev=keys[keys.length-1];
+  store[k]=store[prev].map(function(m){ return {name:m.name, jama:'', dt:''}; });
+  markDirty();
+}
+
+function changeMonth(){
+  autoFillNames(); buildNumbers(); renderAll();
 }
 
 /* ===== رینڈر ===== */
 function render(){
-  var q=(document.getElementById('search').value||'').toLowerCase().trim();
-  var h=''; var arr=cur(); var tj=0,tkp=0;
+  var arr=cur(); var h='';
   var totalKarzProfit=0; karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
   var memberCount = countMembers() || 1;
   var perMemberShare = Math.round(totalKarzProfit / memberCount);
 
   arr.forEach(function(m,i){
-    var nm=(m.name||''); var no=numOf(nm);
-    if(q && !nm.toLowerCase().includes(q) && String(no)!==q) return;
-    var j=+m.jama||0;
+    var nm=(m.name||''); var j=+m.jama||0;
     var kp = (nm.trim()!=='') ? perMemberShare : 0;
-    tj+=j; tkp+=kp;
     var statusHtml = '';
     if(nm.trim()!==''){
       if(j >= MONTHLY_FEE) statusHtml = '<span class="present">✅ حاضر</span>';
       else statusHtml = '<span class="absent">🔴 غیر حاضر</span>';
     }
-    h+='<tr><td><b>'+esc(no)+'</b></td>'+
-       '<td><span class="dtVal">'+esc(dateOnly(m.dt))+'</span></td>'+
-       '<td><input class="nameInput" value="'+esc(nm)+'" placeholder="نام" oninput="upd('+i+',\'name\',this)"></td>'+
-       '<td><input type="text" inputmode="numeric" value="'+(m.jama?fmtNum(m.jama):'')+'" placeholder="—" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="formatField(this,'+i+',\'jama\')" oninput="handleMoneyInput(this,'+i+',\'jama\')"></td>'+
+    h+='<tr><td><b>'+esc(numOf(nm))+'</b></td>'+
+       '<td><span class="nameVal">'+esc(nm||'—')+'</span></td>'+
+       '<td><b>'+(j?fmtNum(j):'—')+'</b></td>'+
        '<td><b>'+(kp?fmtNum(kp):'—')+'</b></td>'+
        '<td><b>'+(show(j+kp)||'—')+'</b></td>'+
        '<td>'+statusHtml+'</td>'+
-       '<td><button type="button" class="miniBtn editBtn" onclick="editRegister1('+i+')">Edit</button></td>'+
-       '<td><button type="button" class="miniBtn delBtn" onclick="deleteRegister1('+i+')">Del</button></td></tr>';
+       '<td><button type="button" class="miniBtn editBtn" onclick="editReg('+i+')">Edit</button></td></tr>';
   });
-  if(!q && arr.length>0){
-    h+='<tr class="totRow"><td colspan="3">Total</td><td>'+show(tj)+'</td><td>'+show(tkp)+'</td><td>'+show(tj+tkp)+'</td><td colspan="3"></td></tr>';
-  }
-  if(!h){h='<tr><td colspan="9">کوئی ریکارڈ نہیں — "+ New Name" دبائیں</td></tr>';}
+  if(!h){h='<tr><td colspan="7">کوئی ریکارڈ نہیں</td></tr>';}
   document.getElementById('list').innerHTML=h;
-  updateSummary();
-}
-function handleMoneyInput(el,i,field){
-  var raw=el.value.replace(/[^0-9]/g,'');
-  if(raw===''){ cur()[i][field]=''; markDirty(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); return; }
-  var n=+raw; cur()[i][field]=raw;
-  if(!cur()[i].dt) cur()[i].dt=todayDate();
-  el.value=n.toLocaleString('en-US');
-  markDirty(); updateSummary(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash();
-}
-function formatField(el,i,field){
-  var raw=el.value.replace(/[^0-9]/g,'');
-  if(raw===''){ cur()[i][field]=''; el.value=''; return; }
-  el.value=(+raw).toLocaleString('en-US');
 }
 
 function renderPurana(){
-  var q=(document.getElementById('search').value||'').toLowerCase().trim();
   var h='';
   purana.forEach(function(m,i){
-    var nm=(m.name||''); var no=numOf(nm);
-    if(q && !nm.toLowerCase().includes(q) && String(no)!==q) return;
-    var b=(+m.jama||0);
-    h+='<tr><td><b>'+esc(no)+'</b></td>'+
-       '<td><input class="nameInput" value="'+esc(nm)+'" placeholder="نام" oninput="updP('+i+',\'name\',this)"></td>'+
-       '<td><input type="number" style="width:100%;border:0;text-align:center;font-size:11px;background:transparent" value="'+(m.jama||'')+'" placeholder="—" oninput="updP('+i+',\'jama\',this)"></td>'+
-       '<td><b>'+(show(b)||'—')+'</b></td>'+
-       '<td><input type="number" style="width:100%;border:0;text-align:center;font-size:11px;background:transparent" value="'+(m.karz||'')+'" placeholder="—" oninput="updP('+i+',\'karz\',this)"></td>'+
-       '<td><button type="button" class="miniBtn editBtn" onclick="editPurana('+i+')">Edit</button></td>'+
-       '<td><button type="button" class="miniBtn delBtn" onclick="deletePurana('+i+')">Del</button></td></tr>';
+    var nm=(m.name||'');
+    h+='<tr><td><b>'+esc(numOf(nm))+'</b></td>'+
+       '<td><span class="nameVal">'+esc(nm||'—')+'</span></td>'+
+       '<td><b>'+(m.jama?fmtNum(m.jama):'—')+'</b></td>'+
+       '<td><b>'+(m.karz?fmtNum(m.karz):'—')+'</b></td>'+
+       '<td><button type="button" class="miniBtn editBtn" onclick="editOld('+i+')">Edit</button></td></tr>';
   });
-  if(!h){h='<tr><td colspan="7">پرانا حساب موجود نہیں</td></tr>';}
+  if(!h){h='<tr><td colspan="5">پرانا حساب نہیں</td></tr>';}
   document.getElementById('puranaList').innerHTML=h;
-  updateSummary();
-}
-
-/* ===== قرض ماڈل ===== */
-function openKarzModal(){ document.getElementById('karzModal').classList.add('open'); renderKarz(); }
-function closeKarzModal(){
-  if(dirty){ popConfirm('Save?','کیا تبدیلیاں محفوظ کریں؟','Yes, Save','No').then(function(r){ if(r) saveAll(); document.getElementById('karzModal').classList.remove('open'); }); }
-  else document.getElementById('karzModal').classList.remove('open');
-}
-function updateKarzButton(){
-  var b=document.getElementById('btnOpenKarz'); if(!b) return;
-  var total = karz.length;
-  if(lang==='ur'){ b.innerText = '🏦 قرض کھولیں' + (total? ' ('+total+')':''); }
-  else { b.innerText = '🏦 Open Loans' + (total? ' ('+total+')':''); }
-}
-function setKarzFilter(f){ karzFilter=f; document.getElementById('fltActive').className=(f==='active'?'active':''); document.getElementById('fltDone').className=(f==='done'?'active':''); document.getElementById('fltAll').className=(f==='all'?'active':''); renderKarz(); }
-
-/* ✅ نیا قرض: پہلے صرف نام + قسم پوچھے */
-function showNewLoanBox(){
-  document.getElementById('newLoanBox').style.display='block';
-  var inp=document.getElementById('newLoanName');
-  inp.value=''; inp.focus();
-}
-function hideNewLoanBox(){
-  document.getElementById('newLoanBox').style.display='none';
-  document.getElementById('newLoanName').value='';
-}
-function continueNewLoan(){
-  var nm=document.getElementById('newLoanName').value.trim();
-  if(!nm){ popAlert('نام','پہلے نام لکھیں'); return; }
-  var nmType = document.getElementById('newLoanType').value;
-  var autoType = isMemberName(nm) ? 'member' : 'external';
-  if(nmType==='member' && !isMemberName(nm)){ autoType='external'; }
-  pushUndo();
-  karz.push({date:key(),name:nm,karz:'',percent:'',months:{},dueDate:'',dueMonths:'12',emiMode:'withPer',type:autoType,givenDate:todayDate()});
-  buildNumbers(); markDirty();
-  hideNewLoanBox();
-  // نیا کارڈ کھول دو
-  openKarzIndex = karz.length-1;
-  karzFilter='active';
-  renderKarz();
-  updateKarzButton(); render(); autoSave();
-  popAlert('✅ شامل','قرض کا کارڈ بن گیا — تفصیل کھل گئی!');
-}
-
-function renderKarz(){
-  var active='', completed='';
-  var sumQarz=0, sumPaid=0, sumBaqi=0, sumProfit=0;
-
-  karz.forEach(function(m,i){
-    var nm=(m.name||''); var no=numOf(nm);
-    if(!m.months){m.months={};}
-    var k=+m.karz||0, per=getPer(m), tot=0;
-    UR_MONTHS.forEach(function(mn){ tot += (+m.months[mn]||0); });
-    var baqi=k+per-tot; var done=(baqi<=0 && k>0);
-    var emi=getEmi(m); var rem=remainingMonths(m);
-    var days = daysSince(m.givenDate||m.date);
-    var profit = getKarzProfit(m);
-
-    sumQarz+=k; sumPaid+=tot; sumBaqi+=baqi; sumProfit+=profit;
-
-    if(karzFilter==='active' && done) return;
-    if(karzFilter==='done' && !done) return;
-
-    var mh='';
-    UR_MONTHS.forEach(function(mn){
-      var disp=lang==='ur'?mn:EN_MONTHS[UR_MONTHS.indexOf(mn)];
-      var val=m.months[mn]; if(val===undefined||val===null){val='';}
-      mh+='<div><small>'+disp+'</small><input type="number" value="'+val+'" placeholder="—" oninput="updMonth('+i+',\''+mn+'\',this)"></div>';
-    });
-    var emiHtml= emi>0 ? '<div class="emiBox">📆 ہر مہینے: '+fmtNum(emi)+' | کل مہینے: '+(m.dueMonths||'-')+' | باقی: '+rem+'</div>' : '<div class="emiBox"></div>';
-    var mode=m.emiMode||'normal'; var type=m.type||'member';
-    var typeBadge = type==='member' ? '<span class="typeBadge">ممبر</span>' : '<span class="typeBadge out">باہر کا</span>';
-    var isOpen = (openKarzIndex===i);
-
-    var cardHtml='<div class="karzCard'+(done?' done':'')+'" id="karzCard'+i+'">'+
-       '<div class="karzHead">'+
-         '<b>#'+(type==='member'?esc(no):'-')+' 👤 '+esc(nm||'نام')+'</b>'+
-         ' '+typeBadge+(done?' <span class="doneBadge">✅ مکمل</span>':'')+
-         '<span class="ageTag">📅 '+days+' دن</span>'+
-         '<div style="display:flex;gap:5px;flex-wrap:wrap">'+
-           '<button class="quickPayBtn" onclick="quickPay('+i+')">➕ قسط</button>'+
-           '<button class="toggleBtn" onclick="toggleKarz('+i+',this)">'+(isOpen?'▲ Close':'▼ Details')+'</button>'+
-         '</div>'+
-       '</div>'+
-       '<div class="karzSummary">'+
-         '<span>قرض: '+fmtNum(k)+'</span>'+
-         '<span class="profit">منافع: '+fmtNum(per)+'</span>'+
-         '<span class="baqi">باقی: '+fmtNum(baqi)+'</span>'+
-         (emi?'<span class="emi">قسط: '+fmtNum(emi)+'</span>':'')+
-       '</div>'+
-       '<div class="karzDetails'+(isOpen?' open':'')+'" id="karzDetails'+i+'">'+
-         '<div class="detailSection"><h4>1️⃣ بنیادی معلومات</h4>'+
-           '<div class="row3">'+
-             '<div><label>قرض</label><input type="number" value="'+(m.karz||'')+'" placeholder="—" oninput="updK('+i+',\'karz\',this)"></div>'+
-             '<div><label>فیصد</label><input type="number" value="'+(m.percent||'')+'" placeholder="8" oninput="updK('+i+',\'percent\',this)"></div>'+
-             '<div><label>نام</label><input type="text" value="'+esc(nm)+'" placeholder="نام" oninput="updK('+i+',\'name\',this)"></div>'+
-           '</div>'+
-           '<div class="row2">'+
-             '<div><label>دینے کی تاریخ</label><input type="date" value="'+esc(m.givenDate||'')+'" onchange="karz['+i+'].givenDate=this.value;markDirty();saveAllSilent()"></div>'+
-             '<div><label>واپسی کی تاریخ</label><input type="date" value="'+esc(m.dueDate||'')+'" onchange="karz['+i+'].dueDate=this.value;markDirty();renderKarz()"></div>'+
-           '</div>'+
-           '<div class="typeSwitchWrap">'+
-             '<button class="'+(type==='member'?'sel':'')+'" onclick="switchKarzType('+i+',\'member\')">ممبر</button>'+
-             '<button class="'+(type==='external'?'sel out':'')+'" onclick="switchKarzType('+i+',\'external\')">باہر کا</button>'+
-           '</div>'+
-         '</div>'+
-         '<div class="detailSection"><h4>2️⃣ قسط کا حساب</h4>'+
-           '<div class="row2">'+
-             '<div><label>طریقہ</label><select onchange="karz['+i+'].emiMode=this.value;markDirty();renderKarz()">'+
-               '<option value="normal"'+(mode==='normal'?' selected':'')+'>کل قرض ÷ مہینے</option>'+
-               '<option value="withPer"'+(mode==='withPer'?' selected':'')+'>قرض + منافع ÷ مہینے</option>'+
-               '<option value="byDate"'+(mode==='byDate'?' selected':'')+'>واپسی تاریخ سے</option>'+
-             '</select></div>'+
-             '<div><label>مہینے</label><input type="number" value="'+esc(m.dueMonths||'')+'" placeholder="12" onchange="karz['+i+'].dueMonths=this.value;markDirty();renderKarz()"></div>'+
-           '</div>'+
-           emiHtml+
-         '</div>'+
-         '<div class="detailSection"><h4>3️⃣ ماہ بہ ماہ واپسی</h4>'+
-           '<div class="karzMonths">'+mh+'</div>'+
-         '</div>'+
-         '<div class="karzTotalBig">'+
-           '<div class="paidBox">کل واپس<br>'+fmtNum(tot)+'</div>'+
-           '<div class="leftBox'+(baqi<=0?' zero':'')+'">باقی رقم<br>'+fmtNum(baqi)+'</div>'+
-         '</div>'+
-         '<div class="btnsRow">'+
-           '<button class="editBtn" onclick="editKarz('+i+')">✏️ Edit</button>'+
-           '<button class="delBtn" onclick="deleteKarz('+i+')">🗑️ Delete</button>'+
-         '</div>'+
-       '</div>'+
-       '</div>';
-
-    if(done) completed += cardHtml; else active += cardHtml;
-  });
-
-  // الگ سیکشن: ممبرز اور باہر والے
-  var h = '';
-  var memberCards='', extCards='';
-  var tempDiv = document.createElement('div');
-  tempDiv.innerHTML = active + completed;
-  var cards = tempDiv.querySelectorAll('.karzCard');
-  for(var i=0;i<cards.length;i++){
-    var c = cards[i];
-    var idx = +c.id.replace('karzCard','');
-    if((karz[idx].type||'member')==='member') memberCards += c.outerHTML;
-    else extCards += c.outerHTML;
-  }
-  if(memberCards) h += '<div class="karzSectionTitle">ممبرز کے قرضے</div>' + memberCards;
-  if(extCards) h += '<div class="karzSectionTitle out">باہر والوں کے قرضے</div>' + extCards;
-  if(!h) h = '<div class="karzEmpty">کوئی قرض نہیں</div>';
-
-  document.getElementById('karzCards').innerHTML = h;
-
-  // خلاصہ کارڈز
-  var sumEl = document.getElementById('karzSummaryCards');
-  if(sumEl){
-    sumEl.innerHTML =
-      '<div class="sc total"><small>کل قرض</small><b>'+fmtNum(sumQarz)+'</b></div>'+
-      '<div class="sc paid"><small>کل واپسی</small><b>'+fmtNum(sumPaid)+'</b></div>'+
-      '<div class="sc left"><small>باقی</small><b>'+fmtNum(sumBaqi)+'</b></div>'+
-      '<div class="sc profit"><small>منافع</small><b>'+fmtNum(sumProfit)+'</b></div>';
-  }
-  updateSummary(); renderDueList(); updateMonthCash(); render(); updateKarzButton();
-}
-
-function toggleKarz(i, btn){
-  if(openKarzIndex===i){
-    openKarzIndex=-1;
-    var d=document.getElementById('karzDetails'+i); if(d) d.classList.remove('open');
-    btn.innerText='▼ Details';
-  } else {
-    if(openKarzIndex>=0){
-      var prev=document.getElementById('karzDetails'+openKarzIndex);
-      if(prev) prev.classList.remove('open');
-      var prevBtn=document.querySelector('#karzCard'+openKarzIndex+' .toggleBtn');
-      if(prevBtn) prevBtn.innerText='▼ Details';
-    }
-    openKarzIndex=i;
-    var curD=document.getElementById('karzDetails'+i); if(curD) curD.classList.add('open');
-    btn.innerText='▲ Close';
-    setTimeout(function(){
-      var c=document.getElementById('karzCard'+i);
-      if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
-    },120);
-  }
-}
-function switchKarzType(i, type){
-  // اگر ممبر منتخب کیا جا رہا ہے تو چیک کریں نام ممبرز میں موجود ہے؟
-  if(type==='member' && !isMemberName(karz[i].name)){
-    popAlert('نہیں','یہ نام ممبرز میں موجود نہیں — اسے "باہر کا" ہی رہنے دیں');
-    return;
-  }
-  karz[i].type=type; markDirty(); buildNumbers(); renderKarz(); renderMemberTotal(); renderDueList(); autoSave();
-}
-function quickPay(i){
-  var todayMonth = UR_MONTHS[new Date().getMonth()];
-  var emi = getEmi(karz[i]);
-  var val = emi || '';
-  karz[i].months[todayMonth] = val;
-  markDirty(); renderKarz(); autoSave();
-  popAlert('✅ قسط','آج کے مہینے ('+todayMonth+') میں قسط ڈال دی: '+(val?fmtNum(val):'—'));
-}
-
-function renderDueList(){
-  var h='';
-  karz.forEach(function(m){
-    var nm=(m.name||'').trim(); var k=+m.karz||0; if(k<=0) return;
-    var per=getPer(m); var tot=0;
-    if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
-    var baqi=k+per-tot; if(baqi<=0) return;
-    var emi=getEmi(m);
-    var no=(m.type==='member')?numOf(nm):'';
-    var typeTxt=(m.type==='member')?'ممبر':'باہر کا';
-    h+='<tr><td><b>'+esc(no||'-')+'</b></td><td><b>'+esc(nm||'-')+'</b></td><td>'+typeTxt+'</td><td>'+(emi?fmtNum(emi):'-')+'</td><td><b style="color:#c62828">'+fmtNum(baqi)+'</b></td></tr>';
-  });
-  purana.forEach(function(m){
-    var k=+m.karz||0; if(k<=0) return;
-    var nm=(m.name||'').trim();
-    h+='<tr><td><b>'+(numOf(nm)||'-')+'</b></td><td><b>'+esc(nm||'-')+'</b></td><td>پرانا قرض</td><td>-</td><td><b style="color:#c62828">'+fmtNum(k)+'</b></td></tr>';
-  });
-  if(!h){h='<tr><td colspan="5">✅ کوئی باقی قرض نہیں</td></tr>';}
-  document.getElementById('dueList').innerHTML=h;
-}
-
-function updateMonthCash(){
-  var tj=0,tm=0; cur().forEach(function(m){tj+=+m.jama||0;});
-  var karzGiven=0, karzReturned=0, karzPending=0, karzProfit=0;
-  karz.forEach(function(m){
-    karzGiven += +m.karz||0;
-    var per=getPer(m); var tot=0;
-    if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
-    karzReturned += tot;
-    var baqi=(+m.karz||0)+per-tot; if(baqi>0) karzPending += baqi;
-    karzProfit += getKarzProfit(m);
-  });
-  var oldK=0; purana.forEach(function(m){oldK+=+m.karz||0;});
-  var allJ=0; Object.values(store).forEach(function(arr){arr.forEach(function(m){allJ+=+m.jama||0;});});
-  var oldJ=0; purana.forEach(function(m){oldJ+=+m.jama||0;});
-  var cash=(allJ+oldJ)-karzGiven+karzReturned; if(cash<0)cash=0;
-  document.getElementById('monthCashBox').innerHTML=
-    '<b>اس مہینے جمع: </b>'+fmtNum(tj)+
-    '<br><b>کل قرض دیا: </b>'+fmtNum(karzGiven)+' | <b>واپسی: </b>'+fmtNum(karzReturned)+
-    '<br><b>قرض منافع: </b>'+fmtNum(karzProfit)+' | <b>باقی قرض: </b>'+fmtNum(karzPending+oldK)+
-    '<br><b>نقد (Cash): </b>'+fmtNum(cash);
 }
 
 function renderMemberTotal(){
-  var q=(document.getElementById('search').value||'').toLowerCase().trim();
   var map={}; var order=[];
   function add(n,oldV,neuV,koV,knV){
     if(!n)return;
@@ -1314,100 +818,32 @@ function renderMemberTotal(){
   Object.values(store).forEach(function(arr){ arr.forEach(function(m){ add(m.name, 0, +m.jama||0, 0, 0); }); });
   karz.forEach(function(m){
     if((m.type||'member')!=='member') return;
-    if(!isMemberName(m.name)) return; // باہر والا نہ آئے
     var k=+m.karz||0; var per=getPer(m); var tot=0;
     if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
     add(m.name,0,0,0,k+per-tot);
   });
-
   var totalKarzProfit=0; karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
   var memberCount = order.length || 1;
   var perMemberProfit = Math.round(totalKarzProfit / memberCount);
 
-  var h=''; var listData=[]; var totalMunafaAll=0;
+  var h='';
   order.sort(function(a,b){ return (memberNumbers[a]||999)-(memberNumbers[b]||999); });
   order.forEach(function(k){
     var v=map[k]; var no=memberNumbers[k]||'';
-    if(q && !v.display.toLowerCase().includes(q) && String(no)!==q) return;
     var bachat=v.old+v.neu;
     var munafa=perMemberProfit;
     var baqi=v.ko+v.kn;
-    totalMunafaAll+=munafa;
-    listData.push({name:v.display, bachat:bachat});
     h+='<tr><td><b>'+esc(no)+'</b></td>'+
        '<td><span class="nameVal" onclick="openProfile(\''+jsEsc(v.display)+'\')">'+esc(v.display)+'</span></td>'+
        '<td><b>'+(show(bachat)||'—')+'</b></td>'+
        '<td>'+(show(munafa)||'—')+'</td>'+
        '<td><b>'+(baqi>0?fmtNum(baqi):'0')+'</b></td>'+
-       '<td><button type="button" class="miniBtn editBtn" onclick="editMember(\''+jsEsc(v.display)+'\')">Edit</button></td>'+
-       '<td><button type="button" class="miniBtn delBtn" onclick="deleteMember(\''+jsEsc(v.display)+'\')">Del</button></td></tr>';
+       '<td><button type="button" class="miniBtn editBtn" onclick="editMember(\''+jsEsc(v.display)+'\')">Edit</button></td></tr>';
   });
-  if(!h){h='<tr><td colspan="7">کوئی رکن نہیں</td></tr>';}
-  else { h+='<tr class="totRow"><td colspan="3">Total Profit</td><td colspan="4"><b>'+fmtNum(totalMunafaAll)+'</b></td></tr>'; }
+  if(!h){h='<tr><td colspan="6">کوئی رکن نہیں</td></tr>';}
   document.getElementById('memberTotal').innerHTML=h;
-  renderGraph(listData);
   var pmEl = document.getElementById('cardPerMember');
   if(pmEl) pmEl.innerText = (totalKarzProfit>0 ? fmtNum(perMemberProfit) : '0');
-}
-
-function renderGraph(listData){
-  var wrap=document.getElementById('graphWrap'); var g=document.getElementById('bachatGraph');
-  var max=0; if(listData) listData.forEach(function(d){ if(d.bachat>max) max=d.bachat; });
-  if(!listData || listData.length===0 || max<=0){ wrap.style.display='none'; return; }
-  wrap.style.display='block';
-  var colors=['#0099ff','#0b9e4f','#ff6a00','#7b1fa2','#00838f','#e53935','#ff9800','#3f51b5'];
-  var h='';
-  listData.forEach(function(d,idx){
-    if(d.bachat<=0) return;
-    var pct=Math.max(15, Math.round((d.bachat/max)*100));
-    var col=colors[idx%colors.length];
-    h+='<div class="barItem"><div class="barVal">'+show(d.bachat)+'</div><div class="barFill" style="height:'+pct+'%;background:'+col+'"></div><div class="barLbl">'+esc(d.name.split(' ')[0])+'</div></div>';
-  });
-  g.innerHTML=h || '';
-}
-
-function renderMonthSummary(){
-  var keys=Object.keys(store).sort(function(a,b){
-    var pa=a.split(' '),pb=b.split(' ');
-    var ya=+pa[1]||0,yb=+pb[1]||0;
-    if(ya!==yb)return ya-yb;
-    return UR_MONTHS.indexOf(pa[0])-UR_MONTHS.indexOf(pb[0]);
-  });
-  var h='';
-  keys.forEach(function(k){
-    var arr=store[k]; var tj=0;
-    arr.forEach(function(m){tj+=+m.jama||0;});
-    if(arr.length===0)return;
-    h+='<tr><td><b>'+esc(k)+'</b></td><td>'+arr.length+'</td><td>'+show(tj)+'</td><td><b>'+show(tj)+'</b></td></tr>';
-  });
-  if(!h){h='<tr><td colspan="4">کوئی مہینہ نہیں</td></tr>';}
-  document.getElementById('monthSummary').innerHTML=h;
-}
-
-function generateYearReport(){
-  popPrompt('Annual Report','کس سال کی رپورٹ چاہیے؟','2027','2027').then(function(y){
-    if(!y) return;
-    var totalJ=0, totalKarz=0, totalReturned=0, totalPending=0, totalProfit=0, totalOld=0;
-    Object.keys(store).forEach(function(k){
-      if(k.indexOf(y)!==-1){ store[k].forEach(function(m){ totalJ+=+m.jama||0; }); }
-    });
-    purana.forEach(function(m){ totalOld+=(+m.jama||0); });
-    karz.forEach(function(m){
-      totalKarz += +m.karz||0;
-      var per=getPer(m); var tot=0;
-      if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
-      totalReturned += tot;
-      var baqi=(+m.karz||0)+per-tot; if(baqi>0) totalPending += baqi;
-      totalProfit += getKarzProfit(m);
-    });
-    var cash=(totalJ+totalOld)-totalKarz+totalReturned; if(cash<0) cash=0;
-    document.getElementById('yearReportBox').innerHTML =
-      '<b>سال: '+esc(y)+'</b><br>'+
-      '<b>کل جمع (نیا): </b>'+fmtNum(totalJ)+' | <b>پرانا جمع: </b>'+fmtNum(totalOld)+'<br>'+
-      '<b>کل قرض دیا: </b>'+fmtNum(totalKarz)+' | <b>واپسی: </b>'+fmtNum(totalReturned)+'<br>'+
-      '<b>قرض سے منافع: </b>'+fmtNum(totalProfit)+' | <b>باقی قرض: </b>'+fmtNum(totalPending)+'<br>'+
-      '<b>نقد (Cash): </b>'+fmtNum(cash);
-  });
 }
 
 function updateSummary(){
@@ -1422,141 +858,329 @@ function updateSummary(){
     karzProfit += getKarzProfit(m);
     if(baqi>maxBaqi){maxBaqi=baqi; maxName=m.name||'';}
   });
-  var totalBachat=oldJ+allJ;
   var totalBaqi=oldK+tb;
   var totalReturned=0;
   karz.forEach(function(m){
-    var per=getPer(m); var tot=0;
-    if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+    var tot=0; if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
     totalReturned += tot;
   });
   var cash=(allJ+oldJ)-tk+totalReturned; if(cash<0) cash=0;
-
   var memberCount = countMembers();
   var perMemberProfit = memberCount>0 ? Math.round(karzProfit/memberCount) : 0;
 
-  document.getElementById('cardBachat').innerText = tj ? fmtNum(tj) : '0';
+  document.getElementById('cardJama').innerText = tj ? fmtNum(tj) : '0';
   document.getElementById('cardKarz').innerText = totalBaqi ? fmtNum(totalBaqi) : '0';
   document.getElementById('cardCash').innerText = cash ? fmtNum(cash) : '0';
-  document.getElementById('cardJama').innerText = tj ? fmtNum(tj) : '0';
   document.getElementById('cardMunafa').innerText = karzProfit ? fmtNum(karzProfit) : '0';
+  document.getElementById('cardPerMember').innerText = perMemberProfit ? fmtNum(perMemberProfit) : '0';
   document.getElementById('cardMember').innerText = cur().length;
 
   document.getElementById('monthBig').innerText = key();
   document.getElementById('summary').innerHTML=
     key()+' - جمع: '+fmtNum(tj)+
-    '<br>قرض سے منافع: '+fmtNum(karzProfit)+' (فی ممبر: '+fmtNum(perMemberProfit)+')'+
+    '<br>قرض منافع: '+fmtNum(karzProfit)+' (فی ممبر: '+fmtNum(perMemberProfit)+')'+
     '<br>باقی قرض: '+fmtNum(totalBaqi)+' | نقد: '+fmtNum(cash);
   if(maxBaqi>0){document.getElementById('topAlert').innerHTML='⚠️ سب سے زیادہ باقی: <b>'+esc(maxName)+' - '+fmtNum(maxBaqi)+'</b>';}
   else{document.getElementById('topAlert').innerHTML='✅ کوئی باقی قرض نہیں';}
   document.getElementById('printFooter').innerHTML='YSGO — Youth Shahghota Organization | '+nowStamp();
 }
 
-function sendGroupReminder(){
-  var msg = "السلام علیکم!\n\nیاد دہانی: 10 تاریخ کو میٹنگ ہے۔\nبراہِ کرم اپنی قسط اور بچت کے پیسے بھیج دیں۔\n\nشکریہ — Youth Shahghota Organization (YSGO)";
-  window.open("https://wa.me/?text="+encodeURIComponent(msg), '_blank');
+/* ===== قرض ماڈل ===== */
+function openKarzModal(){ openM('karzModal'); renderKarz(); }
+function closeKarzModal(){ closeM('karzModal'); }
+function updateKarzButton(){}
+
+function showNewLoanBox(){
+  document.getElementById('newLoanBox').style.display='block';
+  document.getElementById('newLoanName').focus();
+}
+function hideNewLoanBox(){
+  document.getElementById('newLoanBox').style.display='none';
+  document.getElementById('newLoanName').value='';
+}
+function continueNewLoan(){
+  var nm=document.getElementById('newLoanName').value.trim();
+  if(!nm){ popAlert('نام','پہلے نام لکھیں'); return; }
+  var tp=document.getElementById('newLoanType').value;
+  pushUndo();
+  var newId = (karz.length? Math.max.apply(null, karz.map(function(x){return x.id||0;})):0)+1;
+  karz.push({id:newId, date:key(), name:nm, karz:0, percent:0, months:{}, dueMonths:'12', emiMode:'withPer', type:tp, givenDate:todayDate(), note:''});
+  buildNumbers(); markDirty();
+  hideNewLoanBox();
+  openKarzId = newId;
+  renderKarz();
+  renderAll();
 }
 
+function isFullyPaid(m){
+  var emi = getEmi(m); if(!emi) return false;
+  var all=true;
+  UR_MONTHS.forEach(function(mn){ if((+m.months[mn]||0) < emi) all=false; });
+  return all;
+}
+
+function renderKarz(){
+  var active=[], done=[];
+  karz.forEach(function(m){ if(isFullyPaid(m)) done.push(m); else active.push(m); });
+
+  active.sort(function(a,b){
+    var la=isLate(a), lb=isLate(b);
+    if(la && !lb) return -1;
+    if(!la && lb) return 1;
+    return (b.id||0)-(a.id||0);
+  });
+  done.sort(function(a,b){ return (b.id||0)-(a.id||0); });
+
+  var h='';
+  if(active.length){
+    h += '<div class="karzSectionTitle">باقی قرضے</div>';
+    active.forEach(function(m){ h += cardHtml(m); });
+  }
+  if(done.length){
+    h += '<div class="karzSectionTitle done">مکمل قرضے</div>';
+    done.forEach(function(m){ h += cardHtml(m); });
+  }
+  if(!h) h='<div style="text-align:center;color:#888;padding:14px">کوئی قرض نہیں</div>';
+  document.getElementById('karzCards').innerHTML = h;
+
+  var sumQ=0, sumP=0, sumB=0, sumPr=0;
+  karz.forEach(function(m){
+    var k=+m.karz||0; var per=getPer(m); var tot=0;
+    if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+    sumQ+=k; sumP+=tot; sumB+=Math.max(0,k+per-tot); sumPr+=getKarzProfit(m);
+  });
+  var sumEl = document.getElementById('karzSummaryCards');
+  if(sumEl){
+    sumEl.innerHTML =
+      '<div class="sc total"><small>کل قرض</small><b>'+fmtNum(sumQ)+'</b></div>'+
+      '<div class="sc paid"><small>کل واپسی</small><b>'+fmtNum(sumP)+'</b></div>'+
+      '<div class="sc left"><small>باقی</small><b>'+fmtNum(sumB)+'</b></div>'+
+      '<div class="sc profit"><small>منافع</small><b>'+fmtNum(sumPr)+'</b></div>';
+  }
+  updateSummary();
+}
+
+function cardHtml(m){
+  var idx = karz.indexOf(m);
+  var nm=m.name||''; var type=m.type||'member';
+  var k=+m.karz||0; var per=getPer(m); var tot=0;
+  if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+  var baqi=k+per-tot; var emi=getEmi(m);
+  var done=isFullyPaid(m); var late=isLate(m);
+  var isOpen = (openKarzId === m.id);
+
+  var typeBadge = type==='member'?'<span class="typeBadge">ممبر</span>':'<span class="typeBadge out">باہر کا</span>';
+  var statusBadge = late?'<span class="lateBadge">⏰ لیٹ</span>':(done?'<span class="doneBadge">✅ مکمل</span>':'');
+
+  var monthsHtml='';
+  UR_MONTHS.forEach(function(mn){
+    var v=m.months[mn]||'';
+    monthsHtml += '<div><small>'+mn+'</small><input type="text" inputmode="numeric" value="'+v+'" placeholder="—" oninput="updateMonth('+idx+',\''+mn+'\',this)"></div>';
+  });
+
+  return '<div class="loanCard'+(late?' late':'')+(done?' completed':'')+'" id="card'+m.id+'">'+
+    '<div class="cardHead">'+
+      '<b>👤 '+esc(nm||'—')+'</b>'+
+      typeBadge+statusBadge+
+    '</div>'+
+    '<div class="sumLine">'+
+      '<span>قرض: '+fmtNum(k)+'</span>'+
+      '<span class="profit">منافع: '+fmtNum(per)+'</span>'+
+      '<span class="baqi">باقی: '+fmtNum(baqi)+'</span>'+
+      (emi?'<span class="emi">قسط: '+fmtNum(emi)+'</span>':'')+
+    '</div>'+
+    '<button class="toggleBigBtn'+(isOpen?' open':'')+'" onclick="toggleKarz('+idx+',this)">'+
+      (isOpen?'▲ بند کریں':'▼ تفصیل کھولیں')+
+    '</button>'+
+    '<div class="details'+(isOpen?' open':'')+'" id="det'+m.id+'">'+
+      '<div class="secBox"><h4>1️⃣ بنیادی معلومات</h4>'+
+        '<div class="row3">'+
+          '<div><label>قرض</label><input type="text" inputmode="numeric" value="'+(k?fmtNum(k):'0')+'" onfocus="unfmt(this)" onblur="setKarz('+idx+',\'karz\',this)"></div>'+
+          '<div><label>فیصد</label><input type="text" inputmode="numeric" value="'+(m.percent||0)+'" onblur="setKarz('+idx+',\'percent\',this)"></div>'+
+          '<div><label>نام</label><input type="text" value="'+esc(nm)+'" onblur="setKarz('+idx+',\'name\',this)"></div>'+
+        '</div>'+
+        '<div class="row2">'+
+          '<div><label>دینے کی تاریخ</label><input type="date" value="'+esc(m.givenDate||'')+'" onchange="setKarz('+idx+',\'givenDate\',this)"></div>'+
+          '<div><label>مہینے</label><input type="text" inputmode="numeric" value="'+esc(m.dueMonths||'')+'" onblur="setKarz('+idx+',\'dueMonths\',this)"></div>'+
+        '</div>'+
+        '<div class="row2">'+
+          '<div><label>طریقہ</label><select onchange="setKarz('+idx+',\'emiMode\',this)">'+
+            '<option value="withPer"'+(m.emiMode==='withPer'?' selected':'')+'>قرض + منافع ÷ مہینے</option>'+
+            '<option value="normal"'+(m.emiMode==='normal'?' selected':'')+'>کل قرض ÷ مہینے</option>'+
+          '</select></div>'+
+          '<div><label>قسم</label><select onchange="setKarz('+idx+',\'type\',this)">'+
+            '<option value="member"'+(type==='member'?' selected':'')+'>ممبر</option>'+
+            '<option value="external"'+(type==='external'?' selected':'')+'>باہر کا</option>'+
+          '</select></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="secBox"><h4>2️⃣ قسط کا حساب</h4>'+
+        '<div class="emiBox">📆 ہر مہینے: '+fmtNum(emi)+' | کل مہینے: '+(m.dueMonths||'-')+'</div>'+
+      '</div>'+
+      '<div class="secBox"><h4>3️⃣ ماہ بہ ماہ واپسی</h4>'+
+        '<div class="monthsGrid">'+monthsHtml+'</div>'+
+      '</div>'+
+      '<div class="totalBig">'+
+        '<div class="paidBox">کل واپس<br>'+fmtNum(tot)+'</div>'+
+        '<div class="leftBox'+(baqi<=0?' zero':'')+'">باقی رقم<br>'+fmtNum(baqi)+'</div>'+
+      '</div>'+
+      '<div class="noteBox"><label>📝 نوٹ</label>'+
+        '<textarea placeholder="مثلاً: اس مہینے پیسے نہیں دے سکا" onblur="setKarz('+idx+',\'note\',this)">'+esc(m.note||'')+'</textarea>'+
+      '</div>'+
+      '<div class="btnRow">'+
+        '<button class="delBtn" onclick="deleteKarz('+idx+')">🗑️ Delete</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function unfmt(el){ el.value = el.value.replace(/,/g,''); }
+function setKarz(idx, field, el){
+  var m=karz[idx]; if(!m) return;
+  var v=el.value;
+  if(field==='karz'||field==='percent'||field==='dueMonths'){ m[field]=+v.replace(/,/g,'')||0; }
+  else m[field]=v;
+  markDirty();
+  renderAll();
+}
+function updateMonth(idx, mn, el){
+  var m=karz[idx]; if(!m) return;
+  if(!m.months){m.months={};}
+  m.months[mn]=el.value.replace(/,/g,'');
+  markDirty();
+  // خودکار رینڈر صرف 1.5 سیکنڈ بعد (کی بورڈ بند نہ ہو)
+  clearTimeout(window._reTimer);
+  window._reTimer = setTimeout(function(){
+    var activeEl=document.activeElement;
+    if(activeEl && activeEl.tagName==='INPUT') return;
+    renderKarz(); updateSummary();
+  }, 1500);
+}
+function toggleKarz(idx, btn){
+  var m=karz[idx]; if(!m) return;
+  if(openKarzId===m.id){
+    openKarzId=null;
+    var d=document.getElementById('det'+m.id); if(d) d.classList.remove('open');
+    if(btn){ btn.innerText='▼ تفصیل کھولیں'; btn.classList.remove('open'); }
+  } else {
+    if(openKarzId){
+      var pd=document.getElementById('det'+openKarzId); if(pd) pd.classList.remove('open');
+      var pb=document.querySelector('#card'+openKarzId+' .toggleBigBtn');
+      if(pb){ pb.innerText='▼ تفصیل کھولیں'; pb.classList.remove('open'); }
+    }
+    openKarzId=m.id;
+    var cd=document.getElementById('det'+m.id); if(cd) cd.classList.add('open');
+    if(btn){ btn.innerText='▲ بند کریں'; btn.classList.add('open'); }
+    setTimeout(function(){
+      var c=document.getElementById('card'+m.id);
+      if(c) c.scrollIntoView({behavior:'smooth', block:'start'});
+    },120);
+  }
+}
+function deleteKarz(idx){
+  popConfirm('Delete','کیا یہ قرض حذف کر دیا جائے؟','Yes','No').then(function(r){
+    if(!r) return;
+    pushUndo(); karz.splice(idx,1); markDirty(); renderKarz(); renderAll();
+  });
+}
+
+/* ===== سالانہ رپورٹ ===== */
+function generateYearReport(){
+  var y = document.getElementById('yearSel').value;
+  var totalJ=0, totalOld=0, totalKarz=0, totalReturned=0, totalPending=0, totalProfit=0;
+  Object.keys(store).forEach(function(k){
+    if(k.indexOf(y)!==-1){ store[k].forEach(function(m){ totalJ+=+m.jama||0; }); }
+  });
+  purana.forEach(function(m){ totalOld+=(+m.jama||0); });
+  karz.forEach(function(m){
+    totalKarz += +m.karz||0;
+    var per=getPer(m); var tot=0;
+    if(m.months){Object.values(m.months).forEach(function(v){tot+=+v||0;});}
+    totalReturned += tot;
+    var baqi=(+m.karz||0)+per-tot; if(baqi>0) totalPending += baqi;
+    totalProfit += getKarzProfit(m);
+  });
+  var cash=(totalJ+totalOld)-totalKarz+totalReturned; if(cash<0) cash=0;
+  document.getElementById('yearReportBox').innerHTML =
+    '<b>سال: '+esc(y)+'</b><br>'+
+    '<b>کل جمع (نیا): </b>'+fmtNum(totalJ)+' | <b>پرانا جمع: </b>'+fmtNum(totalOld)+'<br>'+
+    '<b>کل قرض دیا: </b>'+fmtNum(totalKarz)+' | <b>واپسی: </b>'+fmtNum(totalReturned)+'<br>'+
+    '<b>قرض سے منافع: </b>'+fmtNum(totalProfit)+' | <b>باقی قرض: </b>'+fmtNum(totalPending)+'<br>'+
+    '<b>نقد (Cash): </b>'+fmtNum(cash);
+}
+
+/* ===== Edit modals ===== */
+function editReg(i){
+  var m=cur()[i];
+  popPrompt('Edit نام','نام لکھیں:', m.name||'','نام').then(function(nn){
+    if(!nn) return;
+    pushUndo(); m.name=nn.trim(); buildNumbers(); markDirty(); render();
+  });
+}
+function editOld(i){
+  var m=purana[i];
+  popPrompt('Edit نام','نام لکھیں:', m.name||'','نام').then(function(nn){
+    if(!nn) return;
+    pushUndo(); m.name=nn.trim(); buildNumbers(); markDirty(); renderPurana();
+  });
+}
+function editMember(name){
+  popPrompt('Edit نام','درست نام لکھیں:', name,'نام').then(function(nn){
+    if(!nn) return;
+    pushUndo();
+    purana.forEach(function(m){if(norm(m.name)===norm(name))m.name=nn;});
+    Object.values(store).forEach(function(arr){arr.forEach(function(m){if(norm(m.name)===norm(name))m.name=nn;});});
+    karz.forEach(function(m){if(norm(m.name)===norm(name))m.name=nn;});
+    buildNumbers(); markDirty(); renderAll();
+  });
+}
+
+/* ===== پروفائل ===== */
 function openProfile(name){
   var n=norm(name); var no=numOf(name); var body='';
   var p=purana.filter(function(m){return norm(m.name)===n;});
   var kz=karz.filter(function(m){return norm(m.name)===n;});
   var months=[];
-  Object.keys(store).sort(function(a,b){
-    var pa=a.split(' '),pb=b.split(' '); var ya=+pa[1]||0,yb=+pb[1]||0;
-    if(ya!==yb)return ya-yb; return UR_MONTHS.indexOf(pa[0])-UR_MONTHS.indexOf(pb[0]);
-  }).forEach(function(k){
+  Object.keys(store).forEach(function(k){
     store[k].forEach(function(m){ if(norm(m.name)===n && (+m.jama||0)) months.push({k:k,j:+m.jama||0}); });
   });
   var totalOld=0; p.forEach(function(m){ totalOld+=+m.jama||0; });
   var totalNew=0; months.forEach(function(x){ totalNew+=+x.j||0; });
   var baqiK=0; kz.forEach(function(m){ var k=+m.karz||0; var per=getPer(m); var tot=0; if(m.months)Object.values(m.months).forEach(function(v){tot+=+v||0;}); baqiK+=k+per-tot; });
-  var allBachat=totalOld+totalNew;
-
   var totalKarzProfit=0; karz.forEach(function(m){ totalKarzProfit += getKarzProfit(m); });
-  var memberCount=countMembers() || 1;
-  var perMemberProfit = Math.round(totalKarzProfit/memberCount);
-
-  var waText = "👤 #"+no+" "+name+"\nکل بچت: "+allBachat+"\nمنافع: "+perMemberProfit+"\nباقی قرض: "+baqiK+"\n— YSGO";
-
-  body+='<div style="background:#e3f2fd;padding:8px;border-radius:10px;text-align:center;font-weight:bold;margin-bottom:8px">#'+esc(no)+' | بچت: '+fmtNum(allBachat)+' | منافع: '+fmtNum(perMemberProfit)+' | باقی: '+fmtNum(baqiK)+'</div>';
-  var grid='<div class="grid12">';
-  UR_MONTHS.forEach(function(mn){
-    var found = months.find(function(x){ return x.k.indexOf(mn)!==-1; });
-    grid += '<div><small>'+mn+'</small><b>'+(found?fmtNum(found.j):0)+'</b></div>';
-  });
-  grid+='</div>'; body+=grid;
-  if(p.length){
-    body+='<div style="font-weight:bold;margin:6px 0;color:#5d4037">📚 پرانا حساب</div><table><tr><th>جمع</th><th>قرض</th></tr>';
-    p.forEach(function(m){ body+='<tr><td>'+(m.jama?fmtNum(m.jama):'')+'</td><td>'+(m.karz?fmtNum(m.karz):'')+'</td></tr>'; });
-    body+='</table>';
-  }
+  var mc=countMembers()||1; var perMemberProfit=Math.round(totalKarzProfit/mc);
+  body+='<div style="background:#e3f2fd;padding:8px;border-radius:10px;text-align:center;font-weight:bold;margin-bottom:8px">#'+esc(no)+' | بچت: '+fmtNum(totalOld+totalNew)+' | منافع: '+fmtNum(perMemberProfit)+' | باقی: '+fmtNum(baqiK)+'</div>';
   if(months.length){
-    body+='<div style="font-weight:bold;margin:8px 0 4px;color:#0066ff">📒 نیا حساب</div><table><tr><th>مہینہ</th><th>جمع</th></tr>';
+    body+='<table><tr><th>مہینہ</th><th>جمع</th></tr>';
     months.forEach(function(x){ body+='<tr><td>'+esc(x.k)+'</td><td>'+fmtNum(x.j)+'</td></tr>'; });
     body+='</table>';
   }
-  if(kz.length){
-    body+='<div style="font-weight:bold;margin:8px 0 4px;color:#ff6a00">🏦 قرض</div><table><tr><th>قرض</th><th>منافع</th><th>باقی</th></tr>';
-    kz.forEach(function(m){ var k=+m.karz||0; var per=getPer(m); var tot=0; if(m.months)Object.values(m.months).forEach(function(v){tot+=+v||0;}); body+='<tr><td>'+fmtNum(k)+'</td><td>'+fmtNum(per)+'</td><td>'+fmtNum(k+per-tot)+'</td></tr>'; });
-    body+='</table>';
-  }
-  body+='<button type="button" onclick="shareProfileWA()" style="width:100%;padding:11px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer">📲 WhatsApp</button>';
-  if(!p.length && !months.length && !kz.length){ body='<div style="text-align:center;color:#999">کوئی ریکارڈ نہیں</div>'; }
-  document.getElementById('profileTitle').innerText='👤 #'+no+' '+name;
+  document.getElementById('profileTitle').innerText='👤 '+name;
   document.getElementById('profileBody').innerHTML=body;
-  document.getElementById('profileModal').classList.add('open');
-  window._lastProfileWA=waText;
+  openM('profileModal');
 }
-function shareProfileWA(){ var txt=window._lastProfileWA||'YSGO'; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
-function closeProfile(){ document.getElementById('profileModal').classList.remove('open'); }
+function closeProfile(){ closeM('profileModal'); }
+
+function sendGroupReminder(){
+  var msg = "السلام علیکم!\n\nیاد دہانی: 10 تاریخ کو میٹنگ ہے۔\nبراہِ کرم اپنی قسط اور بچت کے پیسے بھیج دیں۔\n\nشکریہ — Youth Shahghota Organization (YSGO)";
+  window.open("https://wa.me/?text="+encodeURIComponent(msg), '_blank');
+}
 
 function toggleLang(){
   lang = (lang==='ur') ? 'en' : 'ur';
   document.documentElement.dir = (lang==='ur') ? 'rtl' : 'ltr';
   var map = {
     langBtn:(lang==='ur')?'English':'اردو',
-    btnLogin:(lang==='ur')?'🔓 لاگ اِن کریں':'🔓 Login',
     logoutBtn:(lang==='ur')?'لاگ آؤٹ':'Logout',
+    btnLogin:(lang==='ur')?'🔓 لاگ اِن کریں':'🔓 Login',
     waBtnTxt:(lang==='ur')?'📢 واٹس ایپ':'📢 WhatsApp',
-    btnOpenKarz:(lang==='ur')?'🏦 قرض کھولیں':'🏦 Open Loans',
-    todayBtn:(lang==='ur')?'📅 آج':'📅 Today',
-    undoBtn:(lang==='ur')?'↩️ واپس':'↩️ Undo',
-    bkBtn:(lang==='ur')?'💾 بیک اَپ':'💾 Backup',
-    impBtn:(lang==='ur')?'📂 بحال':'📂 Restore',
-    prnBtn:(lang==='ur')?'🖨️ پرنٹ':'🖨️ Print',
     lblMonth:(lang==='ur')?'مہینہ:':'Month:',
     lblYear:(lang==='ur')?'سال:':'Year:',
     prevMBtn:(lang==='ur')?'◀ پچھلا':'◀ Prev',
-    nextMBtn:(lang==='ur')?'اگلا ▶':'Next ▶',
-    c1l:(lang==='ur')?'اس مہینے کل بچت':'Month Savings',
-    c2l:(lang==='ur')?'باقی قرض':'Remaining Loan',
-    c3l:(lang==='ur')?'ہاتھ میں نقد':'Cash',
-    c4l:(lang==='ur')?'کل جمع':'Total',
-    c5l:(lang==='ur')?'کل منافع':'Total Profit',
-    c6l:(lang==='ur')?'ممبر':'Members',
-    hCash:(lang==='ur')?'💵 کمیٹی کا گوشوارہ':'💵 Monthly Cash',
-    hDue:(lang==='ur')?'🔔 باقی قرض':'🔔 Pending Dues',
-    hReg1:(lang==='ur')?'📒 رجسٹر 1':'📒 Register 1',
-    btnAddM:(lang==='ur')?'+ نیا نام':'+ New Name',
-    hOld:(lang==='ur')?'📚 پرانا حساب':'📚 Old Account',
-    btnAddOld:(lang==='ur')?'+ پرانا نام':'+ Old Name',
-    hMem:(lang==='ur')?'👥 ممبر لسٹ':'👥 Member List',
-    graphTitle:(lang==='ur')?'📊 بچت گراف':'📊 Savings Graph',
-    btnAddGlob:(lang==='ur')?'+ نیا ممبر':'+ New Member',
-    btnClean:(lang==='ur')?'🧹 صاف':'🧹 Clean',
-    hYear:(lang==='ur')?'📊 سالانہ رپورٹ':'📊 Annual Report',
-    btnYear:(lang==='ur')?'📊 رپورٹ دکھائیں':'📊 Show Report',
-    hMonthSum:(lang==='ur')?'📅 ماہانہ خلاصہ':'📅 Monthly Summary',
-    btnPrn2:(lang==='ur')?'🖨️ پرنٹ':'🖨️ Print',
-    btnBk2:(lang==='ur')?'💾 بیک اَپ':'💾 Backup'
+    nextMBtn:(lang==='ur')?'اگلا ▶':'Next ▶'
   };
   Object.keys(map).forEach(function(id){ var el=document.getElementById(id); if(el) el.innerText=map[id]; });
-  ['saveBtn1','saveBtn2','saveBtn4'].forEach(function(id){
-    var b=document.getElementById(id);
-    if(b){ b.innerText = dirty ? '💾 Save' : '✅ Saved'; }
-  });
-  render(); renderKarz(); renderPurana(); renderMemberTotal(); renderMonthSummary(); renderDueList(); updateMonthCash(); updateKarzButton();
+  renderAll();
 }
 
 window.addEventListener('beforeunload', function(e){
