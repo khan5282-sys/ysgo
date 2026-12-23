@@ -56,7 +56,7 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px}
 .card.red small{color:#c62828}.card.red b{color:#e53935}
 .summary{background:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:bold;line-height:1.6;font-size:12.5px;box-shadow:0 2px 8px #cde}
 .alert{background:#fff3cd;border:2px solid #ff9800;padding:8px;border-radius:12px;text-align:center;font-weight:bold;margin:8px 0;font-size:13px}
-.openBtn{width:100%;margin:8px 0;padding:13px;border:0;border-radius:11px;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15);user-select:none}
+.openBtn{width:100%;margin:8px 0;padding:13px;border:0;border-radius:11px;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15);user-select:none;-webkit-touch-callout:none}
 .bReg{background:linear-gradient(135deg,#0099ff,#0066ff)}
 .bOld{background:linear-gradient(135deg,#8d6e63,#5d4037)}
 .bMem{background:linear-gradient(135deg,#0b9e4f,#087a3c)}
@@ -70,7 +70,8 @@ body{font-family:sans-serif;background:#eaf6ff;color:#222;padding:6px}
 table{width:100%;background:#fff;border-collapse:collapse;table-layout:fixed;min-width:420px}
 th,td{border:1px solid #999;text-align:center;padding:4px 2px;font-size:12px;line-height:1.2}
 th{background:#0099ff;color:#fff;font-size:11px}
-.nameVal{font-weight:600;font-size:13px;color:#0066ff;display:inline-block;padding:2px 6px;border-radius:6px;user-select:none}
+/* ✅ Long press کے لیے user-select بند */
+.nameVal{font-weight:600;font-size:13px;color:#0066ff;display:inline-block;padding:2px 6px;border-radius:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .totRow{background:#e3f2fd!important;font-weight:800;color:#0066ff}
 #register1Table th:nth-child(1),#register1Table td:nth-child(1){width:22px}
 #register1Table th:nth-child(2),#register1Table td:nth-child(2){width:66px}
@@ -147,7 +148,7 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 .noteBox{margin-top:8px;background:#fffde7;border:1px dashed #fbc02d;border-radius:9px;padding:6px}
 .noteBox label{font-size:10px;color:#b26a00;text-align:right;display:block;margin-bottom:3px}
 .noteBox textarea{width:100%;padding:6px;border:1px solid #fbc02d;border-radius:7px;font-size:12px;text-align:right;resize:none;height:38px}
-/* ✅ Delete اوپر، Close نیچے نہیں — margin-bottom 40px تاکہ Back بٹن سے دور */
+/* ✅ Delete اوپر، Close نیچے نہیں — margin-bottom 40px */
 .btnRow{display:flex;gap:6px;margin-top:8px;margin-bottom:40px}
 .btnRow button{flex:1;padding:11px;border:0;border-radius:9px;font-weight:bold;font-size:13px;cursor:pointer;color:#fff}
 .btnDel{background:#e53935}
@@ -389,7 +390,7 @@ input[type="date"]{font-size:12px;padding:5px;max-width:130px;margin:0 auto;disp
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
-var APP_VERSION='3.3.0';
+var APP_VERSION='3.4.0';
 var firebaseConfig={apiKey:"AIzaSyCforfA2TAONk7134zn49IhHA7T4lnkCb4",authDomain:"ysgo-20f3d.firebaseapp.com",databaseURL:"https://ysgo-20f3d-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"ysgo-20f3d",storageBucket:"ysgo-20f3d.firebasestorage.app",messagingSenderId:"127727330391",appId:"1:127727330391:web:50555823d0dddfbf32af12"};
 firebase.initializeApp(firebaseConfig);
 var auth=firebase.auth(), db=firebase.database();
@@ -533,7 +534,7 @@ function render(){
     var st='';
     if(nm.trim()!=='')st=j>=MONTHLY_FEE?'<span class="present">✅ حاضر</span>':'<span class="absent">🔴 غیر حاضر</span>';
     h+='<tr><td><b>'+esc(numOf(nm))+'</b></td>'+
-       '<td><span class="nameVal" onmousedown="startLP(event,\'reg\','+i+')" ontouchstart="startLP(event,\'reg\','+i+')" data-name="'+jsEsc(nm||'—')+'">'+esc(nm||'—')+'</span></td>'+
+       '<td><span class="nameVal" onmousedown="startLP(event,\'reg\','+i+')" ontouchstart="startLP(event,\'reg\','+i+')" onmouseup="cancelLP()" onmouseleave="cancelLP()" ontouchend="cancelLP()" ontouchmove="cancelLP()" data-name="'+jsEsc(nm||'—')+'">'+esc(nm||'—')+'</span></td>'+
        '<td><b>'+(j?fmtNum(j):'—')+'</b></td><td><b>'+(kp?fmtNum(kp):'—')+'</b></td>'+
        '<td><b>'+(show(j+kp)||'—')+'</b></td><td>'+st+'</td>'+
        '<td><button class="editBtn" onclick="editReg('+i+')">✏️</button></td></tr>';
@@ -546,7 +547,7 @@ function renderPurana(){
   purana.forEach(function(m,i){
     var nm=(m.name||'');
     h+='<tr><td><b>'+esc(numOf(nm))+'</b></td>'+
-       '<td><span class="nameVal" onmousedown="startLP(event,\'old\','+i+')" ontouchstart="startLP(event,\'old\','+i+')" data-name="'+jsEsc(nm||'—')+'">'+esc(nm||'—')+'</span></td>'+
+       '<td><span class="nameVal" onmousedown="startLP(event,\'old\','+i+')" ontouchstart="startLP(event,\'old\','+i+')" onmouseup="cancelLP()" onmouseleave="cancelLP()" ontouchend="cancelLP()" ontouchmove="cancelLP()" data-name="'+jsEsc(nm||'—')+'">'+esc(nm||'—')+'</span></td>'+
        '<td><b>'+(m.jama?fmtNum(m.jama):'—')+'</b></td>'+
        '<td><b>'+(m.karz?fmtNum(m.karz):'—')+'</b></td>'+
        '<td><button class="editBtn" onclick="editOld('+i+')">✏️</button></td></tr>';
@@ -573,7 +574,7 @@ function renderMemberTotal(){
     var v=map[k],no=memberNumbers[k]||'';
     var bachat=v.old+v.neu,baqi=v.ko+v.kn;
     h+='<tr><td><b>'+esc(no)+'</b></td>'+
-       '<td><span class="nameVal" onmousedown="startLP(event,\'mem\',\''+jsEsc(v.display)+'\')" ontouchstart="startLP(event,\'mem\',\''+jsEsc(v.display)+'\')" data-name="'+esc(v.display)+'" onclick="openProfile(\''+jsEsc(v.display)+'\')">'+esc(v.display)+'</span></td>'+
+       '<td><span class="nameVal" onmousedown="startLP(event,\'mem\',\''+jsEsc(v.display)+'\')" ontouchstart="startLP(event,\'mem\',\''+jsEsc(v.display)+'\')" onmouseup="cancelLP()" onmouseleave="cancelLP()" ontouchend="cancelLP()" ontouchmove="cancelLP()" data-name="'+esc(v.display)+'" onclick="openProfile(\''+jsEsc(v.display)+'\')">'+esc(v.display)+'</span></td>'+
        '<td><b>'+(show(bachat)||'—')+'</b></td><td>'+(show(perM)||'—')+'</td>'+
        '<td><b>'+(baqi>0?fmtNum(baqi):'0')+'</b></td>'+
        '<td><button class="editBtn" onclick="editMember(\''+jsEsc(v.display)+'\')">✏️</button></td></tr>';
@@ -582,17 +583,18 @@ function renderMemberTotal(){
   document.getElementById('memberTotal').innerHTML=h;
 }
 
-/* ✅ Long Press — 0.9 سیکنڈ دیر تک دبانے پر Delete */
+/* ✅ Long Press — 2 سیکنڈ دیر تک دبانے پر Delete */
 var lpTimer=null, lpTarget=null;
 function startLP(e,type,idxOrName){
   cancelLP();
+  if(e && e.preventDefault) e.preventDefault();
   lpTarget={type:type,idx:idxOrName};
   lpTimer=setTimeout(function(){
     if(type==='reg'){ confirmDeleteReg(idxOrName); }
     else if(type==='old'){ confirmDeleteOld(idxOrName); }
     else if(type==='mem'){ confirmDeleteMember(idxOrName); }
     if(navigator.vibrate) navigator.vibrate(50);
-  },900);
+  }, 2000);   /* ✅ 2 سیکنڈ */
 }
 function cancelLP(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null;lpTarget=null;}}
 function confirmDeleteReg(i){
